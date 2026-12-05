@@ -55,6 +55,7 @@ src/
 ├── boards.ts         the boards a drawing sits on: paper, wood and four felts, or a look of your own
 ├── style.ts          the drawing's style: its colours as custom properties, a flash and a burst
 ├── strings.ts        the words, in English and Japanese, for a screen reader and for the board's buttons
+├── strings-fr.data.ts the same words in French
 ├── play-entry.ts     the "/play" entry: a level played in any element
 ├── pointer.ts        a press and a drag on the board, including a zoomed board's edge
 ├── mount.ts          mountTsunagi: draws a level into an element and plays it by touch and mouse

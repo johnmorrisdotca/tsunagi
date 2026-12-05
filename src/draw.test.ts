@@ -252,6 +252,18 @@ describe("colour sets and words", () => {
       expect(new Set(TSUNAGI_COLOUR_SETS[name].slice(0, 8).map((colour) => colour.join())).size).toBe(8);
   });
 
+  it("French says what English says, a singular only where English has one, with the same values left to fill in", () => {
+    expect(Object.keys(TSUNAGI_STRINGS.fr)).toEqual(Object.keys(TSUNAGI_STRINGS.en));
+    for (const key of Object.keys(TSUNAGI_STRINGS.en)) {
+      const places = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+      expect(places(TSUNAGI_STRINGS.fr[key]!), key).toEqual(places(TSUNAGI_STRINGS.en[key]!));
+      if (!/^(explosions|difficulty)$/.test(key))
+        expect(TSUNAGI_STRINGS.fr[key], key).not.toBe(TSUNAGI_STRINGS.en[key]);
+    }
+    expect(tsunagiSay("fr", "checkMissing", { n: 1 })).toBe("1 paire n'est pas encore reliée : ses billes clignotent.");
+    expect(tsunagiLanguageOf("fr-CA")).toBe("fr");
+  });
+
   it("English and Japanese say the same things, with the same values left to fill in", () => {
     const en = Object.keys(TSUNAGI_STRINGS.en).filter((key) => !key.endsWith("One"));
     for (const key of en) expect(TSUNAGI_STRINGS.ja[key], key).toBeTruthy();
@@ -268,7 +280,7 @@ describe("colour sets and words", () => {
     expect(tsunagiSay("ja", "checkMissing", { n: 1 })).toContain("1つ");
     expect(tsunagiSay("ja", "nothing here")).toBe("nothing here");
     expect(tsunagiLanguageOf("ja-JP")).toBe("ja");
-    expect(tsunagiLanguageOf("fr")).toBe("en");
+    expect(tsunagiLanguageOf("de")).toBe("en");
     expect(tsunagiLanguageOf(null)).toBe("en");
   });
 });

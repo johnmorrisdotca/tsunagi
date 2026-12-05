@@ -176,7 +176,11 @@ export function createTsunagiChrome(input: TsunagiChromeInput): TsunagiChrome {
     if (role?.role === "teaches" && role.newOnes.length > 0)
       keys.push({
         key: "teaches",
-        label: say("teaches", { what: role.newOnes.map((each) => say(each)).join(language === "ja" ? "、" : " and ") }),
+        label: say("teaches", {
+          what: role.newOnes
+            .map((each) => say(each))
+            .join(language === "ja" ? "、" : language === "fr" ? " et " : " and "),
+        }),
         strong: true,
         says: say("teachesSays"),
       });

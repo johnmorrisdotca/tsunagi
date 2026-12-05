@@ -104,7 +104,7 @@ const options = [
     "choice",
     ["Language", "The language of controls and spoken cells."],
     ["言語", "操作ボタンと読み上げるマスの言語です。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

@@ -413,7 +413,7 @@ export class TsunagiBoard extends ElementBase {
       board: this.#options.board ?? oneOf<TsunagiBoardName>(this.getAttribute("board"), TSUNAGI_BOARD_NAMES),
       coordinates: isOn(this.getAttribute("coordinates")),
     };
-    const language = oneOf(this.getAttribute("lang"), ["en", "ja"] as const);
+    const language = oneOf(this.getAttribute("lang"), ["en", "ja", "fr"] as const);
     if (key === this.#levelKey && this.#mount !== null) {
       this.#mount.set({ ...look, language });
       return;

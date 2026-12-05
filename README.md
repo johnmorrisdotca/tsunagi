@@ -80,7 +80,7 @@ And in a page, a level to play, by touch, mouse and keyboard, with nothing else 
 - **Pages that just want the board**: it draws itself as SVG text (colours or
   numbers on the marbles, dots or lines, four colour sets, six boards), and
   plays itself in an element or one function call, with Undo, Restart, Check,
-  Cheat, the zoom pad a big board needs, and its words in English and Japanese.
+  Cheat, the zoom pad a big board needs, and its words in English, Japanese and French.
 
 ## Features
 
@@ -94,7 +94,7 @@ And in a page, a level to play, by touch, mouse and keyboard, with nothing else 
 - **Drawn as SVG text**, in an entry of its own: colours or numbers on the marbles, dots or lines, four colour sets, six boards, bridges drawn as bridges. A server that only checks answers never loads it.
 - **Played in any page** by touch, mouse and keyboard, with Undo, Restart, Check, Cheat and the zoom pad a big board needs, as one function call (`mountTsunagi`) or one tag (`<tsunagi-board>`).
 - **Games as short strings**: a layout, an answer, a game half drawn, each a code a database column can keep.
-- **English and Japanese**, in the board's words and the demo.
+- **English, Japanese and French** in the board's words; English and Japanese in the demo.
 - **No dependencies**, no network requests, no sound, and nothing stored outside the page it is in.
 
 ### What's in it
@@ -719,7 +719,7 @@ A generator runs only when asked. The check never searches: it is linear in the 
 
 ## Accessibility
 
-- **A screen reader hears the board.** The drawing is a group with a label (the size, or the label you give it), and each marble, bridge, waypoint and portal is an image with its own label naming its pair and where it is. Row and column marks are for sighted use and are hidden from a screen reader. The words are in English and Japanese (`language`), and follow the page's `lang`.
+- **A screen reader hears the board.** The drawing is a group with a label (the size, or the label you give it), and each marble, bridge, waypoint and portal is an image with its own label naming its pair and where it is. Row and column marks are for sighted use and are hidden from a screen reader. The words are in English, Japanese and French (`language`), and follow the page's `lang`.
 - **Progress is announced.** Under the playable board, the progress line, the message line and the line that says what Check found are live regions, so a change in them is spoken without moving focus.
 - **Colour is never the only way to tell pairs apart.** `marks: "numbers"` puts each pair's number on its marbles; there is a colour-blind colour set; and every pair also has its own cells washed in its colour, so a line is told by where it goes as well as what it is called. Contrast follows the board you choose, and the plain `paper` board follows the device's light or dark setting.
 - **Touch and pointer.** Buttons and chips are at least 44 px high, and the board has `touch-action: none`, so a finger drawing a line never scrolls the page. A line is drawn by pointer events, captured on the press, so a drag that leaves the board still ends. Ctrl or Cmd with Z undoes.
@@ -732,7 +732,7 @@ Any browser with ES2020 modules, custom elements, pointer events and CSS `aspect
 
 ## Languages
 
-English and Japanese, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own and takes the browser's language on a first visit. The board's words (`TSUNAGI_STRINGS`, read with `tsunagiSay`) are in both. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/tsunagi/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these two.
+English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's (`fr-CA` and any other `fr-*` tag is French), and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`TSUNAGI_STRINGS`, read with `tsunagiSay`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/tsunagi/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these.
 
 ## Roadmap
 

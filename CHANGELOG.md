@@ -7,6 +7,12 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-06
+
+### Added
+
+- French: the board's words (`TSUNAGI_STRINGS.fr`, in `src/strings-fr.data.ts`, with French singulars), chosen by `language: "fr"`, `lang="fr"` on `<tsunagi-board>`, or a page in any `fr-*` language. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 ## [1.9.0] - 2026-11-03
 
 ### Added
@@ -325,7 +331,8 @@ its own package.
 - A difficulty measure, and 1,792 levels from 4×4 to 12×12, each its own
   import, every one proved on every build to have exactly one answer.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.7.1...v1.8.0
 [1.7.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.6.3...v1.7.0

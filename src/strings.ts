@@ -1,8 +1,10 @@
+import { FR } from "./strings-fr.data.ts";
+
 /**
- * THE WORDS A TSUNAGI BOARD SAYS, in English and Japanese: what a screen
+ * THE WORDS A TSUNAGI BOARD SAYS, in English, Japanese and French: what a screen
  * reader hears of the drawing, the buttons and the lines under a playable
  * board, and what each challenge on a level means. Plain data, so a page can
- * read them, replace a few or add a language of its own beside these two.
+ * read them, replace a few or add a language of its own beside these.
  *
  * `{name}` in a line is a value filled in; a line `foo` that has a `fooOne`
  * beside it is said as `fooOne` when its `{n}` is 1.
@@ -15,7 +17,7 @@
  * console.log(value);
  * ```
  */
-export type TsunagiLanguage = "en" | "ja";
+export type TsunagiLanguage = "en" | "ja" | "fr";
 
 /** Native board words, with the same keys in every shipped language.
  * @example
@@ -172,11 +174,12 @@ export const TSUNAGI_STRINGS: Record<TsunagiLanguage, Record<string, string>> = 
     hexagon: "六角形",
     hexagonSays: "ハチの巣の形です。どのマスにも隣が六つあり、縦、横、そして両方の斜めに線が通れます。",
   },
+  fr: FR,
 };
 
 /** A line in a language, with its values filled in; the line itself if there is none by that name.
  *
- * @param language - The English or Japanese display language.
+ * @param language - The display language: English, Japanese or French.
  * @param key - The localized word identifier.
  * @param values - Replacement text or numbers keyed by braces.
  * @returns A line in a language, with its values filled in; the line itself if there is none by that name.
@@ -198,10 +201,10 @@ export function tsunagiSay(
   return line.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+/** The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  *
  * @param tag - The custom-element tag name to register.
- * @returns The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+ * @returns The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  * @example
  * ```ts
  * import { tsunagiLanguageOf } from "@johnmorrisdotca/tsunagi/draw";
@@ -210,9 +213,6 @@ export function tsunagiSay(
  * ```
  */
 export function tsunagiLanguageOf(tag: string | null | undefined): TsunagiLanguage {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
