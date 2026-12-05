@@ -7,6 +7,12 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-06
+
+### Fixed
+
+- French wording from the French review: the four help lines about an assisted level now say "un niveau résolu ainsi compte comme assisté" (a solution is the answer, not the act of solving).
+
 ## [1.10.0] - 2026-12-06
 
 ### Added
