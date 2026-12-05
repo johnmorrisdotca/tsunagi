@@ -18,7 +18,7 @@ with `One` at the end of its name is the singular, said in English and French wh
 | `restart` | Restart | Recommencer |
 | `check` | Check | Vérifier |
 | `cheat` | Cheat | Tricher |
-| `cheatTitle` | Draws one unfinished line. A solve that used it counts as helped. | Trace une ligne inachevée. Une solution qui s'en sert compte comme aidée. |
+| `cheatTitle` | Draws one unfinished line. A solve that used it counts as helped. | Trace une ligne inachevée. Un niveau résolu avec cette aide compte comme assisté. |
 | `keyboardHelp` | Tsunagi keyboard board. Arrow keys move; Enter or Space begins or ends a line on a marble. Escape cancels a line. On hexagons, Q and E reach the other neighbours. | Grille Tsunagi au clavier. Les flèches permettent de se déplacer; Entrée ou Espace commence ou termine une ligne sur une bille. Échap annule une ligne. Sur les hexagones, Q et E mènent aux autres cases voisines. |
 | `keyboardCell` | Row {row}, column {col} | Rangée {row}, colonne {col} |
 | `hint` | Press a marble and drag to its partner. Drag back to shorten a line; tap a marble to clear it. | Appuyez sur une bille et glissez jusqu'à sa jumelle. Revenez en arrière pour raccourcir une ligne; touchez une bille pour effacer sa ligne. |
@@ -33,9 +33,9 @@ with `One` at the end of its name is the singular, said in English and French wh
 | `blast` | Blast! A line was wiped, and the one beside it cut back to half. | Kaboum! Une ligne a été effacée, et sa voisine raccourcie de moitié. |
 | `checkMissing` | {n} pairs are not joined yet: their marbles are flashing. | {n} paires ne sont pas encore reliées : leurs billes clignotent. |
 | `checkEmpty` | Every pair is joined; {n} cells are still empty. | Toutes les paires sont reliées; {n} cases sont encore vides. |
-| `helpExplosionsOff` | Explosions are off: a solve counts as helped. | Les explosions sont désactivées : une solution compte comme aidée. |
-| `helpExplosionsSoft` | Explosions are softened: a solve counts as helped. | Les explosions sont adoucies : une solution compte comme aidée. |
-| `helpCheated` | Cheat has been used: a solve counts as helped. | Vous avez triché : une solution compte comme aidée. |
+| `helpExplosionsOff` | Explosions are off: a solve counts as helped. | Les explosions sont désactivées : un niveau résolu ainsi compte comme assisté. |
+| `helpExplosionsSoft` | Explosions are softened: a solve counts as helped. | Les explosions sont adoucies : un niveau résolu ainsi compte comme assisté. |
+| `helpCheated` | Cheat has been used: a solve counts as helped. | Vous avez triché : un niveau résolu ainsi compte comme assisté. |
 | `zoomLabel` | Move and zoom the board | Déplacer la grille et zoomer |
 | `zoomIn` | Zoom in | Zoom avant |
 | `zoomOut` | Zoom out | Zoom arrière |
