@@ -1,7 +1,6 @@
 /**
- * TSUNAGI'S BLOCKS: its levels come sixteen at a time. John, 2026-09-26: "Does
- * it make sense to make it 16 levels per bump… 16 levels of 16? Does that equal
- * 256?" A block opens once every level of the block before it is solved, the
+ * TSUNAGI'S BLOCKS: its levels come sixteen at a time. Decided 2026-09-26: 16 levels per
+ * bump, 16 blocks of 16 making 256. A block opens once every level of the block before it is solved, the
  * set-up shows one block at a time, and within a block levels rise, the 15th
  * and 16th its two hardest — the places a block's twist takes once twists exist.
  *
