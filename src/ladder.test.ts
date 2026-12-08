@@ -5,7 +5,7 @@ import { loadEveryTsunagiLevel, TSUNAGI_LEVEL_COUNTS, TSUNAGI_SIZES, tsunagiLeve
 
 /**
  * THE LADDER'S TWISTS: a block's 15th teaches a twist and its 16th tests it,
- * bridges first, then walls, and nothing else in a
+ * bridges first (John: "bridges first"), then walls, and nothing else in a
  * block ever changes for them — levels 1 to 14 stay plain boards.
  */
 beforeAll(loadEveryTsunagiLevel);

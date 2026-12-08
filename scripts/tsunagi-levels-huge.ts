@@ -1,7 +1,7 @@
 /**
  * THE 20×20, 25×25 AND 30×30 LEVELS, MADE ON A DESK: `node scripts/tsunagi-levels-huge.ts [size…]`.
  *
- * Requested 2026-10-05: boards up to 30×30. They are made by taking clues away
+ * John, 2026-10-05: boards up to 30×30. They are made by taking clues away
  * (`src/reduce.ts`), not found by luck, and `scripts/tsunagi-reduce-pool.ts` makes the pools
  * this reads: boards of at most 82 lines, each proved to have exactly one answer by a
  * search started from its own answer (`countSolutionsOfLevel`) and measured. Then, as for

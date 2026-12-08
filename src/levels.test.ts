@@ -66,7 +66,7 @@ describe("the levels open a block of sixteen at a time", () => {
 
 describe("the next level is the lowest one not yet solved", () => {
   it("sends somebody who solved only level 10 back to level 1, never on to 11", () => {
-    // A reported screenshot: level 10 solved on its own, and "Level 11 →" offered.
+    // John's screenshot: level 10 solved on its own, and "Level 11 →" offered.
     const solved = new Set([10]);
     expect(firstUnsolvedTsunagiLevel(5, solved)).toBe(1);
     expect(openTsunagiLevels(5, solved)).toBe(16);
