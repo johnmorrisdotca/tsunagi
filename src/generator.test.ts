@@ -19,7 +19,7 @@ import { keptView, zoomedAbout } from "./viewport.ts";
  * 15×15 come first, since they are what it was asked for: those were pools run for hours on a desk.
  */
 const SEEDS = [11, 23, 37];
-/** The slowest a board may take, in a test runner on a busy machine: what a browser's time is, well inside it. */
+/** The slowest a board may take, in a test runner on a busy machine: what John would call a browser's time is well inside it. */
 const A_BROWSERS_TIME_MS = 15_000;
 
 function proves(board: TsunagiBoard, options: GeneratorOptions = {}, seeds = SEEDS): number[] {

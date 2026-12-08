@@ -14,7 +14,8 @@
  * EVERY BOARD ALREADY PLAYED IS KEPT. The levels in the size's file are read
  * first and all of them stay: somebody's solve, time or half-drawn board is
  * on each. New boards are added to them until the size has `WANTED`, in whole
- * blocks of `TSUNAGI_BLOCK` (16 blocks of 16, so 256 levels), or as many whole blocks as the generator can make
+ * blocks of `TSUNAGI_BLOCK` (16 blocks of 16, John: "16 levels of 16? Does
+ * that equal 256?"), or as many whole blocks as the generator can make
  * distinct — 4×4 runs out at under two hundred. The new ones are taken evenly
  * along the pool sorted by solver effort, so they spread from easy to hard.
  *

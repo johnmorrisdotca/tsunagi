@@ -33,7 +33,7 @@ describe("the renumbering", () => {
     },
   );
 
-  it("put the four straight rows, old 4×4 level 10, at level 1", () => {
+  it("put John's four straight rows, old 4×4 level 10, at level 1", () => {
     expect(TSUNAGI_RENUMBERED[4]![9]).toBe(1);
     expect(tsunagiLevelsOf(4)[0]![0]).toBe("A..AB..BC..CD..D");
   });
