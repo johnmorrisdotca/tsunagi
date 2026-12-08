@@ -8,7 +8,7 @@
  * letters and some marks, for a board of dozens of pairs) — each letter exactly
  * twice, the two ends of one line — `#` for a blocked cell no line may enter, and `+` for a BRIDGE: a cell
  * two different lines cross, one straight across and one straight down, neither
- * turning on it (John, 2026-09-26; Flow Free's bridges). The letters are named
+ * turning on it (decided 2026-09-26; Flow Free's bridges). The letters are named
  * in the order their first stone is met reading left to right, top to bottom,
  * so one layout has one spelling.
  *
@@ -22,7 +22,7 @@
  * touches it: it always has its four ways across.
  *
  * A WAYPOINT is a pair's letter in lower case on an empty cell: a ring of that
- * colour its line must pass through (John, 2026-09-26). WRAP comes last, as the
+ * colour its line must pass through (decided 2026-09-26). WRAP comes last, as the
  * segment `wrap` after the walls (or after the cells where there are none): the
  * left and right edges join, and so do the top and bottom, so a line leaving
  * one side comes back in on the other, as the wrapping gomoku does.

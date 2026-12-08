@@ -129,8 +129,8 @@ export function hexagonBoard(radius: number): TsunagiBoard {
 }
 
 /**
- * A honeycomb a little taller than it is wide, for a phone held upright (John, 2026-10-01: "slightly vertical maps for
- * the hex"): a hexagon of `radius` whose widest rows are repeated `extra` more times down the middle, each row sitting
+ * A honeycomb a little taller than it is wide, for a phone held upright (requested 2026-10-01: slightly vertical maps for
+ * the hex): a hexagon of `radius` whose widest rows are repeated `extra` more times down the middle, each row sitting
  * half a cell along from the last, so the sides run straight down. With no extra rows it is the hexagon itself.
  *
  * @param radius - The cells from the middle to the side.

@@ -9,7 +9,7 @@ import { countSolutionsSat } from "./solveSat.ts";
 import { withBridges } from "./twists.ts";
 
 /**
- * ONE GENERATOR FOR EVERY BOARD (John, 2026-10-01): "come up with a smart way to generate everything". It works on a
+ * ONE GENERATOR FOR EVERY BOARD (decided 2026-10-01): one smart way to generate everything. It works on a
  * board as a graph (`board.ts`), so squares, oblongs, honeycombs, boards whose edges join and boards of any outline are
  * all the same code, at every size from 3×3 up, and the twists are planted on what it fills:
  *

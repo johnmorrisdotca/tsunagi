@@ -1,7 +1,7 @@
 /**
  * THE PORTAL LEVELS, MADE ON A DESK: `node scripts/tsunagi-levels-portals.ts [size…]`.
  *
- * John, 2026-10-05, asked whether Tsunagi has warps, where a line goes in at one side and
+ * Requested 2026-10-05: warps, where a line goes in at one side and
  * comes out at another. The edges that join are `wrap`; a portal is the same thing inside the
  * board: two rings, and a line that goes into one comes out of the other going the same way.
  * A second set of levels, `TSUNAGI_PORTAL_SIZES`, thirty-two to a size in two blocks of sixteen:

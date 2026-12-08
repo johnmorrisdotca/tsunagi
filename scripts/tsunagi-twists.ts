@@ -1,10 +1,10 @@
 /**
  * TSUNAGI'S TWISTS INTO THE LADDER, for `scripts/tsunagi-levels.ts`.
  *
- * John, 2026-09-26: "the ninth one has something simple of an obstacle and a
- * 10th one is much harder… little challenges per block", then sixteen to a
+ * Decided 2026-09-26: each block has little challenges, the ninth level a simple
+ * obstacle and the tenth much harder; then sixteen to a
  * block. So the fifteenth and sixteenth levels of a block are its twist: the
- * 15th teaches it gently, the 16th tests it. Bridges come first, as he asked,
+ * 15th teaches it gently, the 16th tests it. Bridges come first,
  * then walls (with blocked cells), waypoints and wrap; then each again in turn,
  * harder as the ladder climbs, bridges and walls tested together.
  *
