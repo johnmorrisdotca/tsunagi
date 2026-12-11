@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { checkTsunagiAnswer } from "./check.ts";
-import { CELL_BRIDGE, decodeLayout, encodeLayout, stepBetween, wrappedStep } from "./code.ts";
+import { CELL_BLOCKED, CELL_BRIDGE, decodeLayout, encodeLayout, inHex, stepBetween, wrappedStep } from "./code.ts";
 import { relettered, transformed } from "./generate.ts";
 import { isTwist } from "./ladder.ts";
 import { loadEveryTsunagiLevel, TSUNAGI_SIZES, tsunagiLevelsOf } from "./levels.ts";
@@ -18,7 +18,16 @@ import {
   overBridge,
   pressAt,
 } from "./lines.ts";
+import { seededRandom } from "./random.ts";
 import { countSolutions } from "./solve.ts";
+import {
+  bridgeAndWallCandidate,
+  bridgeCandidate,
+  hexCandidate,
+  wallCandidate,
+  waypointCandidate,
+  wrapCandidate,
+} from "./twists.ts";
 
 /**
  * BRIDGES AND WALLS, EVERYWHERE A LINE IS READ. Every twist level the site
@@ -27,6 +36,81 @@ import { countSolutions } from "./solve.ts";
  * and the rules of a bridge and a wall are shown on boards made to show them.
  */
 beforeAll(loadEveryTsunagiLevel);
+
+describe("generating levels with twists", () => {
+  const size = 5;
+  const longest = 12;
+  const budget = 30_000;
+
+  it.each([
+    {
+      name: "a bridge",
+      make: () => bridgeCandidate(size, seededRandom(96), longest, budget, 1),
+      bridges: 1,
+      walls: 0,
+      blocked: 0,
+    },
+    {
+      name: "a bridge and a wall",
+      make: () => bridgeAndWallCandidate(size, seededRandom(19), longest, budget, 1, 6),
+      bridges: 1,
+      walls: 1,
+      blocked: 0,
+    },
+    {
+      name: "a wall and a blocked cell",
+      make: () => wallCandidate(size, seededRandom(33), longest, budget, 1, 6),
+      bridges: 0,
+      walls: 1,
+      blocked: 1,
+    },
+  ])("proves a puzzle with $name and retains only necessary walls", ({ make, bridges, walls, blocked }) => {
+    const made = make();
+    expect(made).toMatchObject({ bridges, walls, blocked });
+    const layout = decodeLayout(made!.layout, size)!;
+    expect(layout.cells.filter((cell) => cell === CELL_BRIDGE)).toHaveLength(bridges);
+    expect(layout.cells.filter((cell) => cell === CELL_BLOCKED)).toHaveLength(blocked);
+    expect(layout.walls.size).toBe(walls);
+    expect(checkTsunagiAnswer(size, made!.layout, made!.answer)).toEqual({ ok: true });
+    expect(countSolutions(layout, 2).count).toBe(1);
+    for (const edge of layout.walls) {
+      const withoutWall = { ...layout, walls: new Set([...layout.walls].filter((wall) => wall !== edge)) };
+      expect(countSolutions(withoutWall, 2).count).toBe(2);
+    }
+  });
+
+  it("keeps the waypoint that makes an ambiguous puzzle have one answer", () => {
+    expect(waypointCandidate(size, seededRandom(10), longest, budget, 0)).toBeNull();
+    const made = waypointCandidate(size, seededRandom(10), longest, budget, 4)!;
+    const layout = decodeLayout(made.layout, size)!;
+    expect(layout.waypoints.size).toBe(1);
+    expect(checkTsunagiAnswer(size, made.layout, made.answer)).toEqual({ ok: true });
+    expect(countSolutions(layout, 2).count).toBe(1);
+    expect(countSolutions({ ...layout, waypoints: new Map() }, 2).count).toBe(2);
+  });
+
+  it("makes a wrapped puzzle whose answer uses the joined edge", () => {
+    const made = wrapCandidate(size, seededRandom(27), longest, budget)!;
+    const layout = decodeLayout(made.layout, size)!;
+    expect(layout.wrap).toBe(true);
+    expect(checkTsunagiAnswer(size, made.layout, made.answer)).toEqual({ ok: true });
+    expect(countSolutions(layout, 2).count).toBe(1);
+    const lines = linesOfAnswer(layout, made.answer)!;
+    expect(
+      lines.some((line) => line.slice(1).some((cell, at) => stepBetween(size, line[at]!, cell, false) === 0)),
+    ).toBe(true);
+  });
+
+  it("makes a unique honeycomb within its outline and refuses an even side", () => {
+    expect(hexCandidate(size - 1, seededRandom(7), longest, budget)).toBeNull();
+    const made = hexCandidate(size, seededRandom(7), longest, budget)!;
+    const layout = decodeLayout(made.layout, size)!;
+    expect(layout.hex).toBe(true);
+    expect(layout.cells.map((cell) => cell !== CELL_BLOCKED)).toEqual(layout.cells.map((_cell, at) => inHex(size, at)));
+    expect(checkTsunagiAnswer(size, made.layout, made.answer)).toEqual({ ok: true });
+    expect(countSolutions(layout, 2).count).toBe(1);
+  });
+});
 
 /** Every twist level: its size, number, layout and answer. */
 function twistLevels() {

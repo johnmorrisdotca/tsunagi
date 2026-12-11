@@ -4,7 +4,7 @@ import { hexagonBoard, oblongBoard, shapedBoard, squareBoard, type TsunagiBoard,
 import { checkTsunagiAnswer } from "./check.ts";
 import { CELL_BLOCKED, decodeLayout, encodeAnswer, inHex, layoutCells, onTheBoard } from "./code.ts";
 import { drawTsunagi } from "./draw.ts";
-import { symmetryKey, transformed } from "./generate.ts";
+import { candidate, layoutOf, randomFilling, repairedCandidate, symmetryKey, transformed } from "./generate.ts";
 import { type GeneratorOptions, generateTsunagi, windingLines } from "./generator.ts";
 import { cellAtPoint, tsunagiGeometry } from "./geometry.ts";
 import { challengesOf } from "./ladder.ts";
@@ -80,6 +80,22 @@ describe("when generation cannot prove a puzzle", () => {
     expect(generateTsunagi(hexagonBoard(3), seededRandom(42), { warps: 1 })).toBeNull();
     expect(generateTsunagi(squareBoard(7), seededRandom(42), { bridges: 1, warps: 1 })).toBeNull();
   });
+});
+
+it("repairs an ambiguous filling only when there is room for another pair", () => {
+  const size = 5;
+  const longest = 12;
+  const budget = 30_000;
+  const initial = randomFilling(size, seededRandom(10), longest)!;
+  const before = decodeLayout(layoutOf(size, initial).layout, size)!;
+  expect(countSolutions(before, 2).count).toBe(2);
+  expect(candidate(size, seededRandom(10), longest, budget)).toBeNull();
+  expect(repairedCandidate(size, seededRandom(10), longest, budget, initial.length)).toBeNull();
+
+  const repaired = repairedCandidate(size, seededRandom(10), longest, budget, initial.length + 1)!;
+  expect(repaired.pairs).toBe(initial.length + 1);
+  expect(checkTsunagiAnswer(size, repaired.layout, repaired.answer)).toEqual({ ok: true });
+  expect(countSolutions(decodeLayout(repaired.layout, size)!, 2).count).toBe(1);
 });
 
 // Each board is proved to have one answer; a CI machine has taken more than the default five seconds over the squares.
