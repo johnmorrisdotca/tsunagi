@@ -26,7 +26,7 @@ test("Numbers puts each pair's number on its marbles, Colours takes it off, and 
     String(pairs),
   );
   await expect(board(page)).toHaveAttribute("data-marks", "numbers");
-  await page.goto("http://tsunagi.test/?size=5&level=1");
+  await page.goto("/?size=5&level=1");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   await expect(page.locator(`${at("board")} .tsu-num`)).toHaveCount(pairs * 2);
   await press(page, "marks", "colours");
@@ -161,7 +161,7 @@ test("the block shows its sixteen levels as drawn, and a level not open yet is d
   await open(page, "?size=5&level=1");
   await expect(page.locator(`${at("block")} .lv`)).toHaveCount(16);
   await expect(page.locator(`${at("block")} .lv svg.tsunagi`)).toHaveCount(16);
-  await page.goto("http://tsunagi.test/?size=5&level=17");
+  await page.goto("/?size=5&level=17");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   await expect(page.locator(`${at("block")} .lv[data-state="locked"]`)).toHaveCount(15);
   await expect(page.locator(`${at("block")} .lv[data-state="here"]`)).toHaveCount(1);

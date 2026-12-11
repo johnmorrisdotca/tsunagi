@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { decodeLayout, linesOfAnswer } from "../dist/index.js";
 import { loadTsunagiLevels } from "../dist/levels.js";
+import { demoOrigin } from "../playwright.config.mjs";
 import { serve } from "./demo.mjs";
 
 const moves = (layout) => [
@@ -73,7 +74,7 @@ test("the shared builder covers options and writes host formats", async ({ page 
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://tsunagi.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage tsunagi-board svg")).toBeVisible();
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
     await page.locator(`#bld-formats [data-format="${format}"]`).click();
@@ -87,7 +88,7 @@ test("the shared builder covers options and writes host formats", async ({ page 
 for (const set of ["classic", "portals"])
   test(`the ${set} UTC daily level repeats and numeric sizes still work`, async ({ page }) => {
     await serve(page);
-    await page.goto(`http://tsunagi.test/embed/?set=${set}&grid=5&daily=2026-10-09&size=small`);
+    await page.goto(`/embed/?set=${set}&grid=5&daily=2026-10-09&size=small`);
     const board = page.locator("tsunagi-board");
     await expect(board.locator("svg")).toBeVisible();
     const givens = await board.evaluate((element) => element.game.givens);
@@ -95,7 +96,7 @@ for (const set of ["classic", "portals"])
     await page.reload();
     await expect(board.locator("svg")).toBeVisible();
     expect(await board.evaluate((element) => element.game.givens)).toBe(givens);
-    await page.goto("http://tsunagi.test/embed/?size=5&level=1");
+    await page.goto("/embed/?size=5&level=1");
     await expect(board.locator("svg")).toBeVisible();
     expect(await board.evaluate((element) => element.game.layout.size)).toBe(5);
   });
@@ -109,7 +110,7 @@ for (const variant of ["classic", "portals", "hexagon"])
     const [givens, answer] = rows[at];
     const layout = decodeLayout(givens, size);
     await serve(page);
-    await page.goto(`http://tsunagi.test/embed/?grid=${size}&set=${set}&level=${at + 1}&explosions=off`);
+    await page.goto(`/embed/?grid=${size}&set=${set}&level=${at + 1}&explosions=off`);
     const board = page.locator("tsunagi-board");
     await expect(board.locator("svg")).toBeVisible();
     await solveWithKeys(board, layout, answer);
@@ -117,7 +118,7 @@ for (const variant of ["classic", "portals", "hexagon"])
 
 test("reflected properties keep live progress, methods and host callbacks", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tsunagi.test/embed/?grid=5&level=1&controls=false&explosions=no&zoom=0&theme=dark");
+  await page.goto("/embed/?grid=5&level=1&controls=false&explosions=no&zoom=0&theme=dark");
   const board = page.locator("tsunagi-board");
   await expect(board.locator("svg")).toBeVisible();
   expect(
@@ -153,7 +154,7 @@ test("keyboard changes forward JSON-safe native detail and copied frames fit a n
   await page.route("http://host.test/", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="http://tsunagi.test")messages.push(event.data);});</script><iframe src="http://tsunagi.test/embed/?grid=5&level=1" width="360" height="900"></iframe>',
+      body: `<script>window.messages=[];addEventListener("message",event=>{if(event.origin===${JSON.stringify(demoOrigin)})messages.push(event.data);});</script><iframe src="${demoOrigin}/embed/?grid=5&level=1" width="360" height="900"></iframe>`,
     }),
   );
   await page.goto("http://host.test/");
@@ -165,18 +166,18 @@ test("keyboard changes forward JSON-safe native detail and copied frames fit a n
     .toBe(true);
   const message = await page.evaluate(() => window.messages.find((made) => made.type === "tsunagi-change"));
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
-  await page.goto("http://tsunagi.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage tsunagi-board svg")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/tsunagi/", "http://tsunagi.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/tsunagi/", `${demoOrigin}/`)
     .replace('loading="lazy"', "");
   await page.route("http://article.test/", (route) =>
     route.fulfill({ contentType: "text/html", body: `<style>body{margin:0;width:320px}</style>${code}` }),
   );
   await page.goto("http://article.test/");
   await expect(page.frameLocator("iframe").locator("tsunagi-board svg")).toBeVisible();
-  const child = page.frames().find((frame) => frame.url().startsWith("http://tsunagi.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${demoOrigin}/embed/`));
   expect(
     await child.evaluate(
       () =>
@@ -189,15 +190,15 @@ test("keyboard changes forward JSON-safe native detail and copied frames fit a n
 
 test("the header's patches lay the board in that cloth, and the embed takes cloth= as board=", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tsunagi.test/?lang=en");
+  await page.goto("/?lang=en");
   await page.locator('button[data-cloth="red"]').click();
   await expect
     .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("tsunagi.page") ?? "{}").look?.board ?? null))
     .toBe("red");
-  await page.goto("http://tsunagi.test/embed/?cloth=blue&set=classic&grid=5");
+  await page.goto("/embed/?cloth=blue&set=classic&grid=5");
   await expect(page.locator("tsunagi-board")).toHaveAttribute("board", "blue");
-  await page.goto("http://tsunagi.test/embed/?cloth=blue&board=wood&set=classic&grid=5");
+  await page.goto("/embed/?cloth=blue&board=wood&set=classic&grid=5");
   await expect(page.locator("tsunagi-board")).toHaveAttribute("board", "wood");
-  await page.goto("http://tsunagi.test/embed/?cloth=plaid&set=classic&grid=5");
+  await page.goto("/embed/?cloth=plaid&set=classic&grid=5");
   await expect(page.locator("tsunagi-board")).not.toHaveAttribute("board", /./);
 });

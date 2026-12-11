@@ -14,7 +14,7 @@ for (const size of [20, 25, 30]) {
     await expect(board(page)).toBeVisible();
     await noSidewaysScroll(page);
     const level = levelOf(size, 1);
-    await page.goto(`http://tsunagi.test/?size=${size}&level=1`);
+    await page.goto(`/?size=${size}&level=1`);
     await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
     await noSidewaysScroll(page);
     await expect(page.locator(`${at("board")} .tsu-marble`)).toHaveCount(level.layout.ends.length * 2);

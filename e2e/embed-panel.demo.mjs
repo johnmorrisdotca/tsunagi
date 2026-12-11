@@ -9,7 +9,7 @@ const open = async (page, query = "") => {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://tsunagi.test/${query}`);
+  await page.goto(`/${query}`);
   await page.locator(`${P} [part="copy"]`).scrollIntoViewIfNeeded();
   await expect(page.locator(`${P} [part="copy"]`)).toBeVisible();
   return errors;

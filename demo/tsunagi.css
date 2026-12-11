@@ -75,6 +75,9 @@ nav {
 #board .tsp-messages p {
   opacity: 0.9;
 }
+#tag {
+  --tsp-muted: var(--muted);
+}
 
 .settings {
   margin-top: 22px;

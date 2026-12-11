@@ -10,7 +10,7 @@ Join each pair of marbles with a line, every line its own, until the board is fu
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tsunagi"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/tsunagi?color=2f5d4a"></a>
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tsunagi/docs/api/main/index.html"><img alt="24.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-24.3%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tsunagi/docs/api/main/index.html"><img alt="24.2 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-24.2%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tsunagi#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
 </p>
@@ -853,16 +853,29 @@ Tsunagi is one of forty-one packages, each made for the same site, each at
 
 ## Development
 
+`pnpm check` runs Biome with the shared Kazoku UI settings, strict TypeScript, the build, Vitest with a V8 coverage floor, and the package and size checks. CI also runs the Playwright demo tests with axe accessibility checks and compares desktop Chromium screenshots on Linux x64.
+
+`pnpm check` で Kazoku UI の共通設定を使った Biome、TypeScript の厳密な型チェック、ビルド、Vitest の V8 カバレッジ下限、パッケージとサイズを検証します。CI では Playwright でデモを操作し、axe でアクセシビリティを検査し、Linux x64 の Chromium でデスクトップのスクリーンショットを比較します。
+
 ```sh
 pnpm install
-pnpm check          # lint, types and every test, every level proved again
+pnpm check
+pnpm lint           # Biome
+pnpm test:coverage  # Vitest + V8
 pnpm test:package   # pack, install and import it as somebody who installed it would
-pnpm test:demo      # build the demo and play it in a real browser, at a phone's width and a desk's
+pnpm exec playwright install chromium webkit
+TSUNAGI_TEST_PORT=8976 pnpm test:demo
 pnpm site           # build the demo into site/, as the Pages workflow publishes it
 pnpm test:frameworks  # the README's React, Vue, Svelte, Angular and plain-page examples, built from the tarball and played (needs the network)
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
 pnpm screenshots:readme  # retake the README's pictures (docs/images) from the built demo, in light and dark
 pnpm test:readme    # run every ts and js example in this README against the built package
+```
+
+To refresh the four screenshots, run this in the Linux x64 Playwright image named in the CI workflow. / 4 枚のスクリーンショットは、CI ワークフローで指定された Linux x64 の Playwright イメージ内で更新します。
+
+```sh
+TSUNAGI_TEST_PORT=8976 pnpm test:demo e2e/views.demo.mjs --project=chromium-desk --update-snapshots
 ```
 
 ## Contributing

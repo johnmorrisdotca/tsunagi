@@ -99,7 +99,7 @@ test("a half-drawn level is kept, and comes back as it was left", async ({ page 
   await open(page, "?size=5&level=2");
   const level = levelOf(5, 2);
   await dragCells(page, board(page), level.layout, level.lines[0]);
-  await page.goto("http://tsunagi.test/?size=5&level=2");
+  await page.goto("/?size=5&level=2");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   await expect(page.locator(`${at("board")} .tsu-line[data-pair="0"]`)).toHaveAttribute(
     "data-cells",

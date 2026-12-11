@@ -177,7 +177,7 @@ test("a big board is looked at through a box: the pad zooms and moves it, Fit sh
   await page.locator(`${at("board")} [data-action="fit"]`).click();
   await expect(box).toHaveAttribute("data-zoom", "1.00");
   // Smaller boards are given no pad.
-  await page.goto("http://tsunagi.test/?size=6&level=1");
+  await page.goto("/?size=6&level=1");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   await expect(page.locator(`${at("board")} .tsp-pad`)).toBeHidden();
 });
@@ -189,7 +189,7 @@ test("at 12×12 a level is solved by dragging at Fit, and the wheel zooms the bo
   await open(page, levelUrl(level));
   await solveByDragging(page, board(page), level);
   await expect(page.locator(at("board"))).toHaveAttribute("data-solved", "true");
-  await page.goto("http://tsunagi.test/?size=12&level=1");
+  await page.goto("/?size=12&level=1");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   const box = page.locator(`${at("board")} .tsp-box`);
   // The mouse needs the board on the screen, which the demo's own controls above it (a row more since portals) may push past a phone's foot.

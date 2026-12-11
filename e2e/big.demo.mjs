@@ -15,7 +15,7 @@ for (const size of [13, 14, 15]) {
     await expect(board(page)).toBeVisible();
     await noSidewaysScroll(page);
     const level = findLevel((challenges) => challenges.length === 0, { sizes: [size] });
-    await page.goto(`http://tsunagi.test/${levelUrl(level)}`);
+    await page.goto(`/${levelUrl(level)}`);
     await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
     await noSidewaysScroll(page);
     const box = page.locator(`${at("board")} .tsp-box`);

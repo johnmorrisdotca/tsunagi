@@ -8,21 +8,27 @@ import { expect } from "@playwright/test";
 import { tsunagiGeometry } from "../dist/draw-entry.js";
 import { challengesOf, decodeLayout, linesOfAnswer } from "../dist/index.js";
 import { loadEveryTsunagiLevel, TSUNAGI_SIZES, tsunagiLevelsOf } from "../dist/levels.js";
+import { demoOrigin } from "../playwright.config.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
   ".html": "text/html",
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".wasm": "application/wasm",
 };
 
-/** Serve `site/` to a page at http://tsunagi.test/. */
+/** Serve `site/` at the configured demo origin. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://tsunagi.test/**", (route) => {
+  await page.route(`${demoOrigin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -48,7 +54,7 @@ export const board = (page) => page.locator(`${at("board")} svg.tsunagi`);
 export async function open(page, query = "") {
   const errors = listen(page);
   await serve(page);
-  await page.goto(`http://tsunagi.test/${query}`);
+  await page.goto(`/${query}`);
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.tsunagi`);
   return errors;
 }
@@ -57,13 +63,13 @@ export async function open(page, query = "") {
 export async function bare(page, html, { lang = "en" } = {}) {
   const errors = listen(page);
   await serve(page);
-  await page.route("http://tsunagi.test/bare.html", (route) =>
+  await page.route(`${demoOrigin}/bare.html`, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px;background:#2f5d4a;color:#fff;font-family:system-ui}</style></head><body>${html}<script type="module">import "./dist/element-define.js";</script></body></html>`,
     }),
   );
-  await page.goto("http://tsunagi.test/bare.html");
+  await page.goto("/bare.html");
   await page.waitForFunction(() => customElements.get("tsunagi-board") !== undefined);
   return errors;
 }

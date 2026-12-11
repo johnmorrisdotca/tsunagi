@@ -1,36 +1,8 @@
 // The Builder's code follows the reader's choices: change an option, and the code beside the preview says so, the
 // preview takes it, and changing it back takes it out of the code again. A demo whose code ignored its options would
 // teach the wrong code.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".webp": "image/webp",
-  ".wasm": "application/wasm",
-};
-
-async function serve(page) {
-  await page.route("http://builder.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
-    });
-  });
-}
+import { serve } from "./demo.mjs";
 
 const code = (page) => page.locator("#bld-code").textContent();
 const preview = (page) => page.locator("#bld-stage").evaluate((stage) => stage.innerHTML);
@@ -40,7 +12,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://builder.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");
 
   // Every button group of choices on the page, whichever options this package offers: press one not yet pressed.
@@ -78,7 +50,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
 test("every format the page offers writes code for the same choices", async ({ page }) => {
   test.setTimeout(60000);
   await serve(page);
-  await page.goto("http://builder.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");
   const tabs = page.locator("#bld-formats [data-format]");
   const seen = new Set();
