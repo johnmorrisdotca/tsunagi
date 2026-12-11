@@ -66,6 +66,22 @@ describe("the generator at 13×13 to 15×15, where it was asked for first", () =
   });
 });
 
+describe("when generation cannot prove a puzzle", () => {
+  it("returns no candidate when the proof budget is exhausted", () => {
+    const board = squareBoard(5);
+    expect(generateTsunagi(board, seededRandom(42), { tries: 3, budget: 0 })).toBeNull();
+    const made = generateTsunagi(board, seededRandom(42));
+    expect(made).not.toBeNull();
+    expect(checkTsunagiAnswer(board.size, made!.layout, made!.answer)).toEqual({ ok: true });
+  });
+
+  it("refuses twists that require a square or make incompatible claims on one", () => {
+    expect(generateTsunagi(hexagonBoard(3), seededRandom(42), { bridges: 1 })).toBeNull();
+    expect(generateTsunagi(hexagonBoard(3), seededRandom(42), { warps: 1 })).toBeNull();
+    expect(generateTsunagi(squareBoard(7), seededRandom(42), { bridges: 1, warps: 1 })).toBeNull();
+  });
+});
+
 // Each board is proved to have one answer; a CI machine has taken more than the default five seconds over the squares.
 describe("the same generator on every other board", { timeout: 60_000 }, () => {
   it("makes every square from 3×3 up", () => {

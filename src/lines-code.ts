@@ -1,4 +1,4 @@
-import { CELL_BLOCKED, CELL_BRIDGE, type LinkLayout, layoutStep, wrappedStep } from "./code.ts";
+import { CELL_BLOCKED, CELL_BRIDGE, edgeOpen, type LinkLayout, layoutStep, wrappedStep } from "./code.ts";
 import type { Lines } from "./lines.ts";
 
 /*
@@ -78,12 +78,12 @@ export function linesCodeFits(code: string, size: number): boolean {
 /**
  * Lines read back from a progress code against the layout they were drawn on,
  * or null for a code that does not describe lines on it: a start that is not
- * a stone, a step from nowhere, a line through another pair's stone, a cell
- * two lines claim.
+ * a stone, a step from nowhere or through a wall, a line through another
+ * pair's stone or waypoint, a cell two lines claim.
  *
  * @param layout - The decoded native board and its rule settings.
  * @param code - The native layout, answer or line-progress string.
- * @returns Lines read back from a progress code against the layout they were drawn on, or null for a code that does not describe lines on it: a start that is not a stone, a step from nowhere, a line through another pair's stone, a cell two lines claim.
+ * @returns The restored lines, or null if the code does not describe legal lines on this layout.
  * @example
  * ```ts
  * import { TSUNAGI_4 } from "@johnmorrisdotca/tsunagi/levels-4";
@@ -112,7 +112,8 @@ export function decodeLines(layout: LinkLayout, code: string): Lines | null {
     const dir = FROM[char]!;
     const by = [-size, 1, size, -1, 1 - size, size - 1][dir]!;
     let came = layout.wrap ? wrappedStep(size, cell, by) : cell + by;
-    if (came < 0 || came >= size * size || layoutStep(layout, cell, came) === 0) return null;
+    if (came < 0 || came >= size * size || layoutStep(layout, cell, came) === 0 || !edgeOpen(layout, cell, came))
+      return null;
     // From a bridge: from the cell on its far side, over it.
     if (layout.cells[came] === CELL_BRIDGE) came = came - (cell - came);
     if (came < 0 || came >= size * size || code[came] === "." || next.has(came)) return null;
@@ -138,6 +139,8 @@ export function decodeLines(layout: LinkLayout, code: string): Lines | null {
       at = after;
       const what = layout.cells[at]!;
       if (used.has(at) || what === CELL_BLOCKED || (what >= 0 && what !== pair)) return null;
+      const waypoint = layout.waypoints.get(at);
+      if (waypoint !== undefined && waypoint !== pair) return null;
       line.push(at);
       used.add(at);
       if (what === pair) break;

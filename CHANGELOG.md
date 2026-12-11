@@ -7,6 +7,10 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+### Fixed
+
+- Saved lines obey walls and waypoints when a game is restored. / 保存したゲームを再開するときも、線は壁と経由マスのルールに従います。
+
 ## [1.10.1] - 2026-12-06
 
 ### Fixed
