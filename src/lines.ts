@@ -275,7 +275,7 @@ export function filled(layout: LinkLayout, lines: Lines): { done: number; of: nu
   const bridges = layout.cells.flatMap((cell, at) => (cell === CELL_BRIDGE ? [at] : []));
   const covered = new Set(lines.flat().filter((cell) => layout.cells[cell] !== CELL_BRIDGE));
   layout.cells.forEach((cell, at) => {
-    cell >= 0 && covered.add(at);
+    if (cell >= 0) covered.add(at);
   });
   const over = bridges.reduce((sum, bridge) => {
     const ways = overBridge(lines, bridge);

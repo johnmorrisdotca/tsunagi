@@ -56,8 +56,9 @@ const session = await context.newCDPSession(page);
 await session.send("Emulation.setCPUThrottlingRate", { rate: throttle });
 const result = await page.evaluate(
   async ({ size, givens, answer, lines, lineCount }) => {
-    // Events made by hand have no pointer to capture; a finger's own do, and the capture costs nothing to draw.
-    Element.prototype.setPointerCapture = () => {};
+    Element.prototype.setPointerCapture = () => {
+      // The synthetic events have no active pointer to capture.
+    };
     const { mountTsunagi } = await import("/dist/play-entry.js");
     const { tsunagiGeometry } = await import("/dist/draw-entry.js");
     const { decodeLayout } = await import("/dist/index.js");

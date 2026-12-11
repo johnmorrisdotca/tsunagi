@@ -1,5 +1,5 @@
 // family.test.js: what every package of the family holds the same way, held by one test copied unchanged into
-// each repository (src/family.test.js, or test/family.test.js in Kyuubu and Tobiishi). It reads files and runs nothing else.
+// each repository (src/family.test.js, or test/family.test.js in Kyuubu and Tobiishi). Tsunagi checks the published Biome config.
 // Changing a shared file means changing it in every repository, with the new hash recorded here. The master of this file
 // and of the shared files is family/ in github.com/johnmorrisdotca/.github, and scripts/family-sync.mjs there writes them all.
 import { createHash } from "node:crypto";
@@ -102,7 +102,7 @@ describe("the files every package shares", () => {
 
 describe("the code style", () => {
   it("is checked by Biome with the family's settings, and `pnpm check` runs the format and lint check and the size check", () => {
-    expect(JSON.parse(read("biome.json")).extends).toEqual(["./scripts/biome-family.json"]);
+    expect(JSON.parse(read("biome.json")).extends).toEqual(["@johnmorrisdotca/kazoku-ui/biome.json"]);
     expect(pkg.scripts.lint).toBe("biome check .");
     expect(pkg.scripts.format).toBe("biome check --write .");
     expect(pkg.scripts["check:size"]).toBe("node scripts/check-size.mjs");

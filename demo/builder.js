@@ -245,7 +245,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return {
+        destroy() {
+          /* The invalid settings did not mount a preview. */
+        },
+      };
     }
     const board = globalThis.document.createElement("tsunagi-board");
     for (const [name, value] of attrs) board.setAttribute(name, value);

@@ -83,7 +83,7 @@ describe("an explosion", () => {
       drawn[pair]!.length / 2 >= 2 ? drawn[pair]!.slice(0, Math.floor(drawn[pair]!.length / 2)) : [],
     );
     blown.lines.forEach((line, other) => {
-      other !== pair && expect(line).toEqual(drawn[other]);
+      if (other !== pair) expect(line).toEqual(drawn[other]);
     });
     expect(blown.cells.every((cell) => drawn[pair]!.includes(cell) && !blown.lines[pair]!.includes(cell))).toBe(true);
     expect(JSON.stringify(drawn)).toBe(before);
