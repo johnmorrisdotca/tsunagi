@@ -21,6 +21,7 @@ jobs:
       - run: pnpm check
   demo:
     runs-on: ubuntu-latest
+    # Keep the image and @playwright/test on the same version for screenshots.
     container: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
       - uses: actions/checkout@v7

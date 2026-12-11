@@ -63,5 +63,11 @@
       }
     }
   },
-  "overrides": [{ "includes": ["demo/demo.js"], "javascript": { "globals": ["familyLanguage"] } }]
+  "overrides": [
+    { "includes": ["demo/demo.js"], "javascript": { "globals": ["familyLanguage"] } },
+    {
+      "includes": ["examples/react/tsunagi-board.d.ts"],
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    }
+  ]
 }

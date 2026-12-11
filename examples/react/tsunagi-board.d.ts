@@ -1,7 +1,6 @@
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 
 declare module "react" {
-  // biome-ignore lint/style/noNamespace: React declares custom JSX tags through this namespace.
   namespace JSX {
     interface IntrinsicElements {
       "tsunagi-board": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
