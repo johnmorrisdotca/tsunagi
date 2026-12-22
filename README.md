@@ -84,7 +84,7 @@ And in a page, a level to play, by touch, mouse and keyboard, with nothing else 
 
 ## Features
 
-- **Levels everybody plays alike.** Thousands of fixed levels from 4×4 to 30×30 (see [Levels](#levels)), and a second set of boards with portals, each proved on every build to have exactly one answer, in blocks of sixteen that open one after another. A level keeps its number, so a time on it can be compared with anybody's.
+- **Levels everybody plays alike.** Thousands of fixed levels from 4×4 to 30×30 (see [Levels](#levels)), and a second set of boards with portals, each with a proved unique answer, in blocks of sixteen that open one after another. A level keeps its number, so a time on it can be compared with anybody's.
 - **A level of the day**, the same for everybody, from the date alone: `dailyTsunagiLevel(size, date)`. No server, no seed.
 - **A check a server can trust.** `checkTsunagiAnswer` reads a finished answer in O(cells), with no search, and says the first thing wrong.
 - **A solver that counts answers**, and a seeded generator that makes boards with exactly one, with the twists: walls, bridges, waypoints, wrap, portals, hexagons, few lines, explosions and a stroke limit.
@@ -605,7 +605,7 @@ const portals = await loadTsunagiLevels(7, "portals");   // the 32 levels with p
 | 13×13 | 128 | 14×14 | 128 | 15×15 | 128 |
 | 20×20 | 64 | 25×25 | 64 | 30×30 | 64 |
 
-Every level was made once by a script and is proved again on every build: it has exactly one answer, the one stored. Levels come in blocks of sixteen, each block no easier on average than the one before, and a block opens once every level of the one before is solved. `TSUNAGI_MARKS` (`@johnmorrisdotca/tsunagi/marks`) rates every level 1 to 5. How they are made and proved is in [docs/MAKING-LEVELS.md](docs/MAKING-LEVELS.md).
+Every level has exactly one answer, the one stored. The tests check every answer and reuse the completed uniqueness searches. Levels come in blocks of sixteen, each block no easier on average than the one before, and a block opens once every level of the one before is solved. `TSUNAGI_MARKS` (`@johnmorrisdotca/tsunagi/marks`) rates every level 1 to 5. How they are made and proved is in [docs/MAKING-LEVELS.md](docs/MAKING-LEVELS.md).
 
 The entry points, `@johnmorrisdotca/tsunagi/levels-4` to `/levels-30`, `/levels-portals`, `/layouts`, `/marks` and `/renumbered` among them, are listed under [Entry points](#entry-points) in the API section.
 
