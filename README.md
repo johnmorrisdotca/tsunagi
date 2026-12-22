@@ -5,6 +5,9 @@
 <p align="center"><strong>A line-joining logic puzzle for JavaScript and TypeScript.</strong><br>
 Join each pair of marbles with a line, every line its own, until the board is full. Layouts and answers as short codes, the rules a line keeps, a solver that counts answers, a seeded generator, walls, bridges, waypoints, portals and hexagon boards, a difficulty measure, and 2,368 levels from 4×4 to 30×30, and 256 more with portals, each proved to have exactly one answer. The board drawn as SVG, in colours or numbers, dots or lines, and played by touch, mouse and keyboard in any page with one call or one tag. No dependencies.</p>
 
+<p align="center" lang="ja">組になった玉を線で結び、盤をすべて埋めるロジックパズルです。<br>
+JavaScript と TypeScript で使えます。レイアウトと解答は短いコードで、線のルール、解を数えるソルバー、シード付きの生成器、壁、橋、中継点、ワープ、六角形の盤、難しさの尺度があります。4×4 から 30×30 までの 2,368 問と、ワープのある 256 問は、どれも解がちょうど1つだと証明しています。盤は SVG で、色か数字、点か線で描き、呼び出し1回かタグ1つで、どのページでもタッチ、マウス、キーボードで遊べます。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/tsunagi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/tsunagi/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tsunagi"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/tsunagi?color=2f5d4a"></a>
@@ -24,24 +27,27 @@ Join each pair of marbles with a line, every line its own, until the board is fu
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hero-desk-light.webp" alt="The demo on a desk: its header, the size and level choices, then a 7×7 board on green felt with five of seven pairs joined, the Undo, Restart and Check buttons and the line '5 of 7 joined · 73% of the board'" width="600">
 </picture>
-<br><em>The demo on a desk: a 7×7 level with five of its seven pairs joined.</em>
+<br><em>The demo on a desk: a 7×7 level with five of its seven pairs joined.<br>机の画面のデモ：7×7 の問題で、7組のうち5組がつながっています。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: a 6×6 board on green felt with three of eight pairs joined, the three buttons, the progress line and the first of the settings" width="190">
 </picture>
-<br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em>On a phone, in Japanese, in the device's light or dark.<br>スマートフォンの日本語表示。端末のライトとダークに合わせます。</em>
 </td>
 </tr>
 </table>
 
-Tsunagi is the puzzle sometimes called Number Link, Arukone or Flow. It is
-played at [itsutsu.com](https://itsutsu.com/games/tsunagi), which this package
-was taken out of, and in [the demo](https://johnmorrisdotca.github.io/tsunagi/),
-with nothing to install.
+Tsunagi is a pair-linking puzzle: each pair of marbles is joined by its own
+line until the board is full. It is played at
+[itsutsu.com](https://itsutsu.com/games/tsunagi), which this package was taken
+out of, and in [the demo](https://johnmorrisdotca.github.io/tsunagi/), with
+nothing to install.
 
-## In 30 seconds
+Tsunagi は、組になった玉をそれぞれの線で結び、盤をすべて埋めるパズルです。このパッケージのもとになった [itsutsu.com](https://itsutsu.com/games/tsunagi) と、何もインストールしなくてよい[デモ](https://johnmorrisdotca.github.io/tsunagi/)で遊べます。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/tsunagi
@@ -64,42 +70,33 @@ checkTsunagiAnswer(5, givens, answerOf(layout, lines));   // { ok: true } or { o
 
 And in a page, a level to play, by touch, mouse and keyboard, with nothing else to set up:
 
+ページに置けば、ほかに何も用意しなくても、タッチ、マウス、キーボードで遊べる問題になります。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js"></script>
 <tsunagi-board size="6" level="3" marks="numbers" fill="lines" board="wood"></tsunagi-board>
 ```
 
-## Who it is for
+## Who it is for / こんな人のために
 
-- **Puzzle sites and apps** that want Tsunagi with the rules already right:
-  fixed levels everybody plays alike, a check a server can trust in O(cells),
-  and the drawing a finger does (press, drag, let go) as pure functions.
-- **Anyone making line puzzles of their own**, who wants a solver that counts
-  answers, a generator that makes boards with exactly one, and the twists
-  (walls, bridges, waypoints, a board that wraps, hexagons) to vary them.
-- **Pages that just want the board**: it draws itself as SVG text (colours or
-  numbers on the marbles, dots or lines, four colour sets, six boards), and
-  plays itself in an element or one function call, with Undo, Restart, Check,
-  Cheat, the zoom pad a big board needs, and its words in English, Japanese and French.
+- **Puzzle sites and apps** that want Tsunagi with the rules already right: fixed levels everybody plays alike, a check a server can trust in O(cells), and the drawing a finger does (press, drag, let go) as pure functions.
+  **パズルのサイトやアプリ**：ルールが正しく実装された Tsunagi がほしい場合に使えます。全員が同じように遊ぶ固定の問題、O(cells) でサーバーが信頼できる確認、そして指で線を引く操作（押す、なぞる、離す）を副作用のない関数にしています。
+- **Anyone making line puzzles of their own**, who wants a solver that counts answers, a generator that makes boards with exactly one, and the twists (walls, bridges, waypoints, a board that wraps, hexagons) to vary them.
+  **自分で線のパズルを作る人**：解の数を数えるソルバー、解がちょうど1つの盤を作る生成器、変化をつける仕掛け（壁、橋、中継点、巡る盤、六角形）があります。
+- **Pages that just want the board**: it draws itself as SVG text (colours or numbers on the marbles, dots or lines, four colour sets, six boards), and plays itself in an element or one function call, with Undo, Restart, Check, Cheat, the zoom pad a big board needs, and its words in English, Japanese and French.
+  **盤だけがほしいページ**：盤は SVG の文字列として描かれ（玉は色か数字、点か線、4つの色の組、6種類の盤）、要素1つか関数1回で遊べます。元に戻す、やり直す、確かめる、ヒント、大きな盤に必要な拡大の操作があり、言葉は英語、日本語、フランス語です。
 
-## Features
+## Features / 機能
 
-- **Levels everybody plays alike.** Thousands of fixed levels from 4×4 to 30×30 (see [Levels](#levels)), and a second set of boards with portals, each proved on every build to have exactly one answer, in blocks of sixteen that open one after another. A level keeps its number, so a time on it can be compared with anybody's.
-- **A level of the day**, the same for everybody, from the date alone: `dailyTsunagiLevel(size, date)`. No server, no seed.
-- **A check a server can trust.** `checkTsunagiAnswer` reads a finished answer in O(cells), with no search, and says the first thing wrong.
-- **A solver that counts answers**, and a seeded generator that makes boards with exactly one, with the twists: walls, bridges, waypoints, wrap, portals, hexagons, few lines, explosions and a stroke limit.
-- **One generator for every board.** `generateTsunagi(board, random, options)` works on a board as a graph, so `squareBoard` from 3×3 up, `oblongBoard` (wider or taller than it is square), `hexagonBoard` at any radius, `tallHexagonBoard` (a honeycomb a little taller than it is wide, for a phone held upright), `shapedBoard` (any outline) and a board whose edges join are all the same code, with marked warps, bridges and waypoints planted on what it fills. Every board is proved to have one answer by the solver the levels are proved by, in a browser's time; see [Making levels](docs/MAKING-LEVELS.md#one-generator-for-every-board).
-- **Big boards, made by taking clues away.** A 30×30 board with one answer is not found by luck: `reducedCandidate` starts from a filling cut into short lines and joins them while the solver can still prove one answer, so a board comes out with a cheap proof by construction (a median 3 seconds at 20×20, 11 at 25×25 and 25 to 66 at 30×30, on one core of a desk, measured 2026-10-05). 20×20, 25×25 and 30×30 have 64 levels each; see [Making levels](docs/MAKING-LEVELS.md).
-- **A difficulty measure**, so a level has a mark from 1 to 5 and the levels of a size run easiest first.
-- **Drawn as SVG text**, in an entry of its own: colours or numbers on the marbles, dots or lines, four colour sets, six boards, bridges drawn as bridges. A server that only checks answers never loads it.
-- **Played in any page** by touch, mouse and keyboard, with Undo, Restart, Check, Cheat and the zoom pad a big board needs, as one function call (`mountTsunagi`) or one tag (`<tsunagi-board>`).
-- **Games as short strings**: a layout, an answer, a game half drawn, each a code a database column can keep.
-- **English, Japanese and French** in the board's words; English and Japanese in the demo.
-- **No dependencies**, no network requests, no sound, and nothing stored outside the page it is in.
+Levels everybody plays alike, a level of the day, a check a server can trust, a solver, a generator and a board to play on any page, with no dependencies. [Features](docs/guides/features.md) describes each one.
 
-### What's in it
+全員が同じように遊ぶ問題、今日の問題、サーバーが信頼できる確認、ソルバー、生成器、どのページでも遊べる盤があり、依存パッケージはありません。それぞれの説明は[機能](docs/guides/ja/features.md)にあります。
+
+### What's in it / 中身
 
 Every picture is a real board, drawn by the package, taken from [the demo](https://johnmorrisdotca.github.io/tsunagi/) in light and dark.
+
+どの画像も、パッケージが描いた本物の盤で、[デモ](https://johnmorrisdotca.github.io/tsunagi/)のライトとダークの表示から撮っています。
 
 <table>
 <tr>
@@ -108,14 +105,14 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/colours-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/colours-desk-light.webp" alt="A finished 7×7 level on paper, each pair joined by a line in its own colour" width="300">
 </picture>
-<br><em><strong>Colours and dots.</strong> Each pair has a colour, and its cells are washed in it. The default look; see <a href="#drawing-a-board">Drawing a board</a>.</em>
+<br><em><strong>Colours and dots.</strong> Each pair has a colour, and its cells are washed in it. The default look; see <a href="#drawing-a-board--盤を描く">Drawing a board</a>.<br><strong>色と点。</strong> 組ごとに色があり、そのマスが同じ色で塗られます。これが既定の見た目です。<a href="#drawing-a-board--盤を描く">盤を描く</a>を見てください。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/numbers-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/numbers-desk-light.webp" alt="A finished 6×6 level on wood, each pair told by its number on a plain marble" width="300">
 </picture>
-<br><em><strong>Numbers and lines.</strong> <code>marks: "numbers"</code> and <code>fill: "lines"</code> tell the pairs apart without colour.</em>
+<br><em><strong>Numbers and lines.</strong> <code>marks: "numbers"</code> and <code>fill: "lines"</code> tell the pairs apart without colour.<br><strong>数字と線。</strong> <code>marks: "numbers"</code> と <code>fill: "lines"</code> で、色がなくても組を区別できます。</em>
 </td>
 </tr>
 <tr>
@@ -124,14 +121,14 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/colour-blind-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/colour-blind-desk-light.webp" alt="A finished 7×7 level on a black board with row and column marks, in the colour-blind colour set" width="300">
 </picture>
-<br><em><strong>A colour-blind set, coordinates.</strong> Four colour sets, six boards, and row and column marks for talking about a cell.</em>
+<br><em><strong>A colour-blind set, coordinates.</strong> Four colour sets, six boards, and row and column marks for talking about a cell.<br><strong>色の見分けにくい人向けの組と座標。</strong> 4つの色の組、6種類の盤、マスを言葉で伝えるための行と列の印があります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/walls-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/walls-desk-light.webp" alt="A finished 6×6 level on green with a dark wall bar between two cells and a blocked square" width="300">
 </picture>
-<br><em><strong>Walls and blocked cells.</strong> A bar stops a line; a dark square is a cell no line may enter.</em>
+<br><em><strong>Walls and blocked cells.</strong> A bar stops a line; a dark square is a cell no line may enter.<br><strong>壁とふさがれたマス。</strong> 棒は線を止めます。暗い四角は線が入れないマスです。</em>
 </td>
 </tr>
 <tr>
@@ -140,14 +137,14 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/bridges-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/bridges-desk-light.webp" alt="A finished 6×6 level on blue where one line crosses a bridge and another passes under it" width="300">
 </picture>
-<br><em><strong>Bridges.</strong> One line goes across, another goes down under it.</em>
+<br><em><strong>Bridges.</strong> One line goes across, another goes down under it.<br><strong>橋。</strong> 1本の線は上を渡り、もう1本は下をくぐります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/waypoints-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/waypoints-desk-light.webp" alt="A finished 6×6 level on paper with a waypoint ring in one pair's colour" width="300">
 </picture>
-<br><em><strong>Waypoints.</strong> A ring is a cell its pair's line must go through.</em>
+<br><em><strong>Waypoints.</strong> A ring is a cell its pair's line must go through.<br><strong>中継点。</strong> 輪は、その組の線が必ず通るマスです。</em>
 </td>
 </tr>
 <tr>
@@ -156,14 +153,14 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/wrap-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/wrap-desk-light.webp" alt="A finished 6×6 level on red whose edges join, with the far edge faded round it and a dashed rim" width="300">
 </picture>
-<br><em><strong>A board that wraps.</strong> A line leaving one side comes back on the opposite one.</em>
+<br><em><strong>A board that wraps.</strong> A line leaving one side comes back on the opposite one.<br><strong>巡る盤。</strong> 一方の端から出た線は、反対の端から戻ってきます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hexagon-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/hexagon-desk-light.webp" alt="A finished 7×7 hexagon level on wood, made of six-sided cells" width="300">
 </picture>
-<br><em><strong>Hexagons.</strong> A honeycomb of six-sided cells, six ways round.</em>
+<br><em><strong>Hexagons.</strong> A honeycomb of six-sided cells, six ways round.<br><strong>六角形。</strong> 六角形のマスのハチの巣で、6方向に進めます。</em>
 </td>
 </tr>
 <tr>
@@ -172,25 +169,29 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/portals-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/portals-desk-light.webp" alt="A finished 7×7 level with portals: two purple rings marked α, one where a line goes in and one where it comes out" width="300">
 </picture>
-<br><em><strong>Portals.</strong> A line that goes into one ring comes out of the other.</em>
+<br><em><strong>Portals.</strong> A line that goes into one ring comes out of the other.<br><strong>ワープ。</strong> 一方の輪に入った線は、もう一方から出てきます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/big-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/big-desk-light.webp" alt="A finished 30×30 level drawn as lines only, dozens of coloured lines filling nine hundred cells" width="300">
 </picture>
-<br><em><strong>Big boards.</strong> Up to 30×30, each with one answer, played through a zoom and move pad.</em>
+<br><em><strong>Big boards.</strong> Up to 30×30, each with one answer, played through a zoom and move pad.<br><strong>大きな盤。</strong> 30×30 まであり、解は1つです。拡大と移動の操作で遊びます。</em>
 </td>
 </tr>
 </table>
 
 [Build a fixed or daily puzzle embed](https://johnmorrisdotca.github.io/tsunagi/builder.html). Use `grid` and `daily` for the puzzle, `size` and `width` for display, and `theme` and `label` for presentation. The [embed guide](docs/embeds.md) covers properties and event messages.
 
-## Use it in your project
+[固定の問題や今日の問題の埋め込みを作る](https://johnmorrisdotca.github.io/tsunagi/builder.html)ページがあります。問題には `grid` と `daily`、表示には `size` と `width`、見せ方には `theme` と `label` を使います。[埋め込みのガイド（英語）](docs/embeds.md)に、プロパティとイベントのメッセージの説明があります。
 
-Tsunagi is three things, each usable without the others: **the puzzle** (rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text), and **the page** (a mounted board or a tag). The table under [Levels](#levels) says which entry holds which. The examples are at 6×6.
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+Tsunagi is three things, each usable without the others: **the puzzle** (rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text), and **the page** (a mounted board or a tag). The table in [Entry points](docs/guides/entry-points.md) says which entry holds which. The examples are at 6×6.
+
+Tsunagi は3つの部分でできていて、それぞれ単独で使えます。**パズル**（ルール、ソルバー、生成器、問題。文字列を扱うただの関数）、**描画**（SVG の文字列）、**ページ**（置いた盤やタグ）です。どのエントリーに何があるかは、[エントリーポイント](docs/guides/ja/entry-points.md)の表にあります。例は 6×6 です。
+
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install puzzle@npm:@johnmorrisdotca/tsunagi
@@ -201,7 +202,7 @@ import { stoneLetters } from "puzzle";
 console.log(stoneLetters("A..A"));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/tsunagi
@@ -211,33 +212,13 @@ npm install @johnmorrisdotca/tsunagi
 
 It is ES modules only, with its types included, and needs Node 22 or later when it runs outside a browser. For a page with no bundler, the same files are on a CDN: `https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js` defines the `<tsunagi-board>` tag.
 
-### 1. The API alone, on a server
+型が付いた ES モジュールだけで、ブラウザーの外で動かすには Node 22 以降が必要です。ビルドツールを使わないページ向けに、同じファイルが CDN にもあります。`https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js` を読み込むと `<tsunagi-board>` タグが定義されます。
 
-```ts
-import { checkTsunagiAnswer, dailyTsunagiLevel } from "@johnmorrisdotca/tsunagi";
-import { TSUNAGI_6 } from "@johnmorrisdotca/tsunagi/levels-6";
-
-const today = dailyTsunagiLevel(6, new Date());   // the level of the day at 6×6: 1 to 256
-const [givens, answer] = TSUNAGI_6[today! - 1];     // send `givens` to the browser; keep `answer`
-const answerFromThePlayer = answer;                 // here it stands in for the text the player sent
-console.log(checkTsunagiAnswer(6, givens, answerFromThePlayer)); // { ok: true } or { ok: false, reason }, in O(cells)
-```
-
-Importing the main entry on a server is safe: it touches no page.
-
-### 2. One tag, no bundler
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js"></script>
-<tsunagi-board size="6" level="3"></tsunagi-board>
-<script>
-  document.querySelector("tsunagi-board").addEventListener("tsunagi-solve", (event) => console.log(event.detail.answer));
-</script>
-```
-
-### 3. A bundler, and a framework
+### A bundler, and a framework / ビルドツールとフレームワーク
 
 `import "@johnmorrisdotca/tsunagi/element/define"` once, in code that runs in the browser, and `<tsunagi-board>` is a tag like any other. The tag draws itself in the page's own DOM, so the page's CSS reaches it. Its attributes are read again when they change, and it speaks through DOM events (`tsunagi-change`, `tsunagi-stroke`, `tsunagi-explosion`, `tsunagi-solve`) that carry a `detail`.
+
+ブラウザーで動くコードで一度 `import "@johnmorrisdotca/tsunagi/element/define"` すれば、`<tsunagi-board>` はほかのタグと同じように使えます。タグはページ自身の DOM に描くので、ページの CSS が効きます。属性は変わるたびに読み直し、`detail` を持つ DOM イベント（`tsunagi-change`、`tsunagi-stroke`、`tsunagi-explosion`、`tsunagi-solve`）で状態を伝えます。
 
 ```jsx
 // React 19
@@ -284,46 +265,19 @@ defineProps({ size: Number, level: Number });
 
 Each way of using it is a file in [`examples/`](./examples), built, type-checked or run against the package as npm packs it (`pnpm test:usage`), and its guide holds the same text word for word: [script tag](./docs/guides/html-and-cdn.md), [iframe](./docs/guides/embed-in-an-iframe.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte and Angular](./docs/guides/frameworks.md), [TypeScript and Node](./docs/guides/typescript-and-node.md).
 
-Angular (a standalone component with `CUSTOM_ELEMENTS_SCHEMA`), Next.js and other server-rendering frameworks (import the define entry from a client component, or call `mountTsunagi` in an effect) are in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md); `pnpm test:frameworks` builds all of these recipes from the packed tarball, for each of the five, in Chromium and WebKit.
+それぞれの使い方は [`examples/`](./examples) のファイルになっていて、npm で配る形のパッケージに対してビルド、型検査、実行をしています（`pnpm test:usage`）。ガイドには同じ文章がそのまま載っています：[script タグ](./docs/guides/ja/html-and-cdn.md)、[iframe](./docs/guides/ja/embed-in-an-iframe.md)、[Vite と webpack](./docs/guides/ja/bundlers.md)、[React、Vue、Svelte、Angular](./docs/guides/ja/frameworks.md)、[TypeScript と Node](./docs/guides/ja/typescript-and-node.md)。
 
-### What a developer gets
+## Examples / 使用例
 
-- **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
-- **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
+Each example is a whole recipe: copy it, and it works. Each is run against the built package (`pnpm test:readme`), so none is a guess, and output is shown under it. The shorter ways in are in [More examples](docs/guides/more-examples.md), and the React, Vue, Svelte and Angular recipes are under [Use it in your project](#use-it-in-your-project--プロジェクトで使う).
 
-## Examples
+どの例も完全な作例で、コピーすればそのまま動きます。どれもビルドしたパッケージに対して実行しているので（`pnpm test:readme`）、当て推量のものはなく、出力はその下にあります。もっと短い始め方は[そのほかの例](docs/guides/ja/more-examples.md)に、React、Vue、Svelte、Angular の作例は[プロジェクトで使う](#use-it-in-your-project--プロジェクトで使う)にあります。
 
-Each example is a whole recipe: copy it, and it works. Each is run against the built package (`pnpm test:readme`), so none is a guess, and output is shown under it. The shorter ways in, and the React, Vue, Svelte and Angular recipes, are under [Use it in your project](#use-it-in-your-project).
-
-### A page with nothing else
-
-Save this as `level.html` and open it. One script, one tag, and a level to play, with the buttons, the words and a line under the board that says where the game stands.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A Tsunagi level</title>
-  </head>
-  <body>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js"></script>
-    <tsunagi-board size="7" level="12" marks="numbers" fill="lines" board="wood" chips cheats></tsunagi-board>
-    <p id="said">Join every pair of marbles.</p>
-    <script type="module">
-      const board = document.querySelector("tsunagi-board");
-      board.addEventListener("tsunagi-solve", (event) => {
-        document.getElementById("said").textContent = event.detail.helped ? "Solved, with help." : "Solved on your own.";
-      });
-    </script>
-  </body>
-</html>
-```
-
-### Check an answer in Node
+### Check an answer in Node / Node で解答を確かめる
 
 The check reads a finished answer in O(cells), with no search, and says the first thing that is wrong.
+
+この確認は、完成した解答を探索なしで O(cells) で読み、最初に見つかった間違いを伝えます。
 
 ```ts
 import { checkTsunagiAnswer, decodeLayout } from "@johnmorrisdotca/tsunagi";
@@ -341,28 +295,11 @@ console.log(decodeLayout(givens, 5)?.ends);                  // each pair's two 
 [ [ 0, 15 ], [ 1, 4 ], [ 6, 20 ], [ 7, 23 ], [ 8, 18 ], [ 9, 24 ] ]
 ```
 
-### A server that keeps no answers
-
-A server that checks a solve, or lists who solved which level, needs a level's board and nothing more: the player sends an answer, and the check says whether it is one. The `layouts` entry holds every board without its answer, at about a third of the bytes of the levels.
-
-```ts
-import { checkTsunagiAnswer } from "@johnmorrisdotca/tsunagi";
-import { TSUNAGI_LAYOUTS } from "@johnmorrisdotca/tsunagi/layouts";
-
-/** Is `submitted` a solve of level `level` at `size`? Nothing is stored but the boards. */
-function isSolve(size: number, level: number, submitted: string): boolean {
-  const givens = TSUNAGI_LAYOUTS[size]?.[level - 1];
-  return givens !== undefined && checkTsunagiAnswer(size, givens, submitted).ok;
-}
-
-console.log(isSolve(5, 1, "ABBBBACDEFACDEFACDEFCCDDF")); // true
-console.log(isSolve(5, 1, "ABBBBACDEFACDEFACDEFCCDDD")); // false
-console.log(isSolve(5, 9999, "anything"));               // false: there is no such level
-```
-
-### Today's level, from the date alone
+### Today's level, from the date alone / 日付だけで決まる今日の問題
 
 Today's level is a pure function of the date and the size, the same for everybody, with no seed to share and no server to ask.
+
+今日の問題は、日付と大きさだけで決まる副作用のない関数です。全員同じで、共有するシードも、問い合わせるサーバーもいりません。
 
 ```ts
 import { dailyTsunagiLevel, tsunagiDay } from "@johnmorrisdotca/tsunagi";
@@ -374,94 +311,11 @@ const [givens] = TSUNAGI_7[level - 1];
 console.log(day, level, givens.length);                    // 2026-10-01 121 …
 ```
 
-### Draw a board as SVG text
-
-`drawTsunagi` returns text, so a board can go in a page, a file, an email or an image, and a server can draw one with no page at all.
-
-```ts
-import { decodeLayout, linesOfAnswer } from "@johnmorrisdotca/tsunagi";
-import { drawTsunagi } from "@johnmorrisdotca/tsunagi/draw";
-import { TSUNAGI_6 } from "@johnmorrisdotca/tsunagi/levels-6";
-
-const [givens, answer] = TSUNAGI_6[2];
-const layout = decodeLayout(givens, 6)!;
-const svg = drawTsunagi(layout, { lines: linesOfAnswer(layout, answer)!, marks: "numbers", fill: "lines", board: "wood", style: true });
-console.log(svg.startsWith("<svg"), svg.includes("tsu-line"));  // true true
-```
-
-`style: true` puts the drawing's style inside it, so the text stands alone as an image. Written to a file it is a picture anyone can open:
-
-```js
-import { writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { decodeLayout, linesOfAnswer } from "@johnmorrisdotca/tsunagi";
-import { drawTsunagiCode } from "@johnmorrisdotca/tsunagi/draw";
-import { TSUNAGI_6 } from "@johnmorrisdotca/tsunagi/levels-6";
-
-const [givens, answer] = TSUNAGI_6[2];
-const lines = linesOfAnswer(decodeLayout(givens, 6), answer);
-const file = join(tmpdir(), "tsunagi-level-3.svg");
-writeFileSync(file, drawTsunagiCode(givens, 6, { lines, style: true, board: "green" }));
-console.log("wrote", file.endsWith(".svg"));
-```
-
-### A look of your own
-
-A board is a look of colours, and a colour set is a list of `[hue, saturation, lightness]`, used round and round. Each colour is also a custom property on `.tsunagi`, so a page can change a single one with CSS instead.
-
-```ts
-import { decodeLayout, linesOfAnswer } from "@johnmorrisdotca/tsunagi";
-import { drawTsunagi, TSUNAGI_BOARDS, TSUNAGI_COLOUR_SET_NAMES } from "@johnmorrisdotca/tsunagi/draw";
-import { TSUNAGI_7 } from "@johnmorrisdotca/tsunagi/levels-7";
-
-const [givens, answer] = TSUNAGI_7[0];
-const layout = decodeLayout(givens, 7)!;
-const svg = drawTsunagi(layout, {
-  lines: linesOfAnswer(layout, answer)!,
-  board: { paper: ["#f6efe0", "#e8dcc0"], frame: "#7a5b2e", grid: "#bfae8a", ink: "#2b2118", coordinate: "#5b3d1c" },
-  colours: [[12, 80, 52], [200, 70, 50], [48, 90, 55], [320, 60, 55]],
-  coordinates: true,
-});
-console.log(Object.keys(TSUNAGI_BOARDS), TSUNAGI_COLOUR_SET_NAMES);
-console.log(svg.includes("tsu-coordinate"));
-```
-
-```css
-/* or change one colour for every board on the page */
-tsunagi-board, .tsunagi { --tsu-ink: #2b2118; --tsu-frame: #7a5b2e; }
-```
-
-### A game as pure functions
-
-The rules of play are functions over plain values: `newTsunagiGame`, `pressGame`, `dragGame`, `liftGame`, `undoGame` and the rest each take a game and return a new one, so a server can replay a game's strokes, a test can play one, and a page of your own can draw the result. A worked game, stroke by stroke, is in [A game as pure functions](docs/GAME_AS_FUNCTIONS.md).
-
-### Keep a game half drawn, and come back to it
-
-Lines have a short code (`encodeLines`, `decodeLines`), so a game can be kept in a database column or in a page's own storage, and carried on from it. The element and `mountTsunagi` hand the same code over in every event (`detail.code`) and take it back as `progress`. The example is in [Keep a game half drawn](docs/KEEP_A_GAME.md).
-
-### Listen to the board
-
-The element speaks through DOM events that carry a `detail`: `tsunagi-change` after every stroke, `tsunagi-stroke`, `tsunagi-explosion` and `tsunagi-solve`.
-
-```ts no-run
-type Solve = { answer: string; helped: "cheated" | "explosions-soft" | "explosions-off" | null };
-
-const board = document.querySelector("tsunagi-board")!;
-board.addEventListener("tsunagi-change", (event) => {
-  const { code, progress } = (event as CustomEvent).detail;   // `code` keeps the game; `progress` says where it stands
-  localStorage.setItem("level-12", code);
-  console.log(progress);
-});
-board.addEventListener("tsunagi-solve", (event) => {
-  const { answer, helped } = (event as CustomEvent<Solve>).detail;
-  fetch("/solves", { method: "POST", body: JSON.stringify({ level: 12, answer, helped }) });
-});
-```
-
-### Count a board's answers
+### Count a board's answers / 盤の解の数を数える
 
 The solver counts answers up to a limit, so a board's single answer is proved and a loose board is told apart from it. A level in this package has exactly one.
+
+ソルバーは上限まで解の数を数えるので、解が1つであることを証明でき、解がいくつもある盤と区別できます。このパッケージの問題の解はちょうど1つです。
 
 ```ts
 import { countSolutions, decodeLayout } from "@johnmorrisdotca/tsunagi";
@@ -474,9 +328,11 @@ const loose = decodeLayout("A..A............", 4)!;            // two marbles at
 console.log(countSolutions(loose, 2).count);                  // 2: at least two, and the count stops at the limit
 ```
 
-### Make a board from a seed
+### Make a board from a seed / シードから盤を作る
 
 A generator makes boards the same way every time for a seed: lay lines at random, cut them back to their ends, and keep the board if the solver finds exactly one answer.
+
+生成器は、同じシードなら毎回同じ方法で盤を作ります。線を無作為に引き、端だけを残して切り、ソルバーが解をちょうど1つ見つければその盤を使います。
 
 ```ts
 import { candidate, checkTsunagiAnswer, seededRandom } from "@johnmorrisdotca/tsunagi";
@@ -490,9 +346,13 @@ console.log(made && checkTsunagiAnswer(5, made.layout, made.answer).ok); // true
 
 A board made this way is not a published level. Published levels are fixed, so that a time on one can be compared with anybody's; a generator is for a board of the day of your own, a practice mode, or a test.
 
-### Which levels are open, and how hard each is
+この方法で作った盤は、公開している問題ではありません。公開している問題は固定なので、タイムを誰とでも比べられます。生成器は、自分で作る今日の盤、練習モード、テストに使います。
+
+### Which levels are open, and how hard each is / どの問題が開いているか、それぞれの難しさ
 
 Levels come in blocks of sixteen, and a block opens when every level of the one before is solved. The ladder is a pure function of what a player has solved.
+
+問題は16問ずつのまとまりで、前のまとまりの問題をすべて解くと次が開きます。この順番は、解いた問題だけから決まる副作用のない関数です。
 
 ```ts
 import { levelCountOf, nextTsunagiLevel, openTsunagiLevels, tsunagiMarks } from "@johnmorrisdotca/tsunagi";
@@ -505,99 +365,40 @@ console.log(tsunagiMarks(7, 12));            // 1 to 5: how hard level 12 at 7×
 console.log(nextTsunagiLevel(7, solved));    // the level to offer next
 ```
 
-### Load the levels with portals
+[More examples](docs/guides/more-examples.md) covers the API alone on a server, one tag with no bundler, a page with nothing else, a server that keeps no answers, drawing a board as SVG, a look of your own, a game as pure functions, keeping a game, listening to the board and loading the levels with portals.
 
-The second set of levels is boards with portals, loaded by size like the first.
+[そのほかの例](docs/guides/ja/more-examples.md)には、サーバーで API だけを使う方法、ビルドツールなしのタグ1つ、ほかに何もないページ、解答を持たないサーバー、盤の SVG の描画、自分の見た目、関数で扱うゲーム、途中のゲームの保存、盤のイベントの受け取り、ワープのある問題の読み込みがあります。
 
-```ts
-import { challengesOf, decodeLayout, levelCountOf } from "@johnmorrisdotca/tsunagi";
-import { loadTsunagiLevels } from "@johnmorrisdotca/tsunagi/levels";
-
-const levels = await loadTsunagiLevels(7, "portals");          // only 7×7's portal levels are fetched
-const [givens] = levels[0];
-const layout = decodeLayout(givens, 7)!;
-console.log(levels.length, levelCountOf(7, "portals"));        // 32 32
-console.log(layout.portalPairs.length, challengesOf(givens));  // the portals this board has, and what it asks of a player
-```
-
-## The puzzle
+## The puzzle / パズル
 
 Each letter in a layout is a marble, and each marble has one partner. A line
 joins the two, stepping from cell to cell, never crossing another line, and
 when every pair is joined every cell is filled. A level has exactly one answer.
 
-- **Walls** between two cells, and **blocked** cells, that no line may pass.
-- **Bridges**, crossed straight across by one line and straight down by
-  another.
-- **Waypoints**, a cell a pair's own line must pass through.
-- **Wrap**, a board whose edges join, so a line leaving one side comes back
-  on the other.
-- **Portals**, pairs of rings inside the board: a line that goes into one comes
-  out of the other, going the same way, and both rings are cells it fills. Each
-  portal is gone through by exactly one line, once.
-- **Hexagons**, a board of six-sided cells, six ways round.
-- **Sparse** boards, with fewer marbles and more room, and **explosions** and
-  **strokes**, a limit on how a board may be drawn.
+レイアウトの1文字が1つの玉で、どの玉にも相手が1つあります。線は2つをマスからマスへ結び、ほかの線とは交わりません。すべての組がつながると、すべてのマスが埋まります。どの問題も解はちょうど1つです。
 
-## Drawing a board
+- **Walls** between two cells, and **blocked** cells, that no line may pass.
+  2つのマスの間の**壁**と、**ふさがれた**マス。線は通れません。
+
+The twists are walls, bridges, waypoints, wrap, portals, hexagons, sparse boards, explosions and strokes. [Features](docs/guides/features.md#the-puzzle) says what each one does.
+
+仕掛けは、壁、橋、中継点、巡る盤、ワープ、六角形、線の少ない盤、爆発、筆数です。それぞれの働きは[機能](docs/guides/ja/features.md#パズル)にあります。
+
+## Drawing a board / 盤を描く
 
 The full reference and examples are in the linked guide. See [Drawing a board](./docs/drawing-a-board.md).
 
-## Playing it in a page
+全部のリファレンスと例は、リンク先のガイドにあります。[盤を描く（英語）](./docs/drawing-a-board.md)を見てください。
 
-```ts no-run
-import { mountTsunagi } from "@johnmorrisdotca/tsunagi/play";
-import { TSUNAGI_7 } from "@johnmorrisdotca/tsunagi/levels-7";
+## Playing it in a page / ページで遊ぶ
 
-const [givens, answer] = TSUNAGI_7[11];
-const [other, otherAnswer] = TSUNAGI_7[12];
-const send = (answer: string, helped: string | null) => fetch("/solves", { method: "POST", body: JSON.stringify({ answer, helped }) });
+`mountTsunagi` and `<tsunagi-board>` play a level by touch, mouse and keyboard, with Undo, Restart, Check, Cheat and a zoom pad. [Play in a page](docs/guides/play-in-a-page.md) has the code, the options, the events and the element's attributes.
 
-const board = mountTsunagi(document.getElementById("here")!, {
-  size: 7, givens, answer, level: 12,         // a level; `level` shows its difficulty and its place in its block
-  marks: "numbers", fill: "lines", colours: "colour-blind", board: "wood",
-  cheats: true, explosions: "soft", chips: true,
-  onSolve: ({ answer, helped }) => send(answer, helped),   // `answer` is what checkTsunagiAnswer takes
-});
-board?.undo(); board?.check(); board?.load({ size: 7, givens: other, answer: otherAnswer });
-```
+`mountTsunagi` と `<tsunagi-board>` は、タッチ、マウス、キーボードで遊べる問題を置きます。元に戻す、やり直す、確かめる、ヒント、拡大の操作があります。コード、オプション、イベント、要素の属性は[ページで遊ぶ](docs/guides/ja/play-in-a-page.md)にあります。
 
-It plays the way the site does: press a marble (or the end of a line) and drag to its partner; drag back over a line to shorten it; tap a marble to clear its line; a line dragged into another cuts the other back, and a drag goes through a portal and comes out of the other ring. A big board (10×10 up) is looked at through a box with a zoom and move pad. Under the board are **Undo**, **Restart**, **Check** and, if `cheats` is on and the level has an `answer`, **Cheat**, then a line of progress and the lines a level's twists ask for. Everything a button does is also a method on the handle (`undo`, `restart`, `check`, `cheat`, `fit`, `load`, `set`, `destroy`). How a drag is read (pointer events, `dragFinger` and `Reach` through a portal), what the zoom pad does, and what each line under the board says are in [docs/PLAYING.md](docs/PLAYING.md).
+## Levels / 問題
 
-The options are `size`, `givens`, `answer`, `level` and `set` (the level), `lines`, `marks`, `fill`, `colours`, `board` and `coordinates` (the look), `explosions`, `cheats`, `controls`, `chips`, `zoom`, `language`, and the callbacks `onChange`, `onStroke`, `onExplosion` and `onSolve`, which are also DOM events on the host (`tsunagi-change`, `tsunagi-stroke`, `tsunagi-explosion`, `tsunagi-solve`). What each does is in [docs/PLAYING.md](docs/PLAYING.md).
-
-Ctrl or Cmd with Z undoes. The rules are `game.ts`'s, which are pure and need no
-page, so a server can replay a game's strokes.
-
-### The element
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tsunagi@1/dist/element-define.js"></script>
-<tsunagi-board size="6" level="3"></tsunagi-board>
-<tsunagi-board size="5" givens=".A..." answer="..." marks="numbers" fill="lines" colour-set="soft" board="green" coordinates cheats chips></tsunagi-board>
-```
-
-Or `import "@johnmorrisdotca/tsunagi/element/define"` in a bundle. Attributes, each read again
-when it changes: `size` with `level` (the package's own levels, fetched when asked; `set="portals"` for the ones with portals) or with `givens` and
-`answer`; `marks` (`colours` or `numbers`); `fill` (`marbles` or `lines`); `colour-set` (`marble`,
-`bright`, `colour-blind`, `soft`); `board` (`paper`, `wood`, `green`, `blue`, `red`, `black`);
-`coordinates`; `explosions` (`on`, `soft`, `off`); `cheats`; `controls="off"`; `chips`; `zoom`;
-`progress` (a `code` from an event, to carry on a kept game); `lang`. A look changes at once
-without starting a new game; the level, `explosions` and `cheats` start it again. It fires the four
-events above and has the methods `undo()`, `restart()`, `check()`, `cheat()` and `fit()`.
-Importing either entry on a server is safe.
-
-## Levels
-
-```ts
-import { loadTsunagiLevels, openTsunagiLevels, TSUNAGI_LEVEL_COUNTS } from "@johnmorrisdotca/tsunagi/levels";
-
-const sevens = await loadTsunagiLevels(7);       // 256 levels, easiest first; only 7×7 is fetched
-openTsunagiLevels(7, new Set([1, 2, 3]));         // 16: the first block of sixteen is open from the start
-const portals = await loadTsunagiLevels(7, "portals");   // the 32 levels with portals at 7×7
-```
-
-| Size | Levels | Size | Levels | Size | Levels |
+| Size / 大きさ | Levels / 問題 | Size / 大きさ | Levels / 問題 | Size / 大きさ | Levels / 問題 |
 | --- | --- | --- | --- | --- | --- |
 | 4×4 | 192 | 7×7 | 256 | 10×10 | 128 |
 | 5×5 | 256 | 8×8 | 256 | 11×11 | 64 |
@@ -605,176 +406,107 @@ const portals = await loadTsunagiLevels(7, "portals");   // the 32 levels with p
 | 13×13 | 128 | 14×14 | 128 | 15×15 | 128 |
 | 20×20 | 64 | 25×25 | 64 | 30×30 | 64 |
 
-Every level was made once by a script and is proved again on every build: it has exactly one answer, the one stored. Levels come in blocks of sixteen, each block no easier on average than the one before, and a block opens once every level of the one before is solved. `TSUNAGI_MARKS` (`@johnmorrisdotca/tsunagi/marks`) rates every level 1 to 5. How they are made and proved is in [docs/MAKING-LEVELS.md](docs/MAKING-LEVELS.md).
+The entry points, `@johnmorrisdotca/tsunagi/levels-4` to `/levels-30`, `/levels-portals`, `/layouts`, `/marks` and `/renumbered` among them, are listed under [Entry points](docs/guides/entry-points.md).
 
-The entry points, `@johnmorrisdotca/tsunagi/levels-4` to `/levels-30`, `/levels-portals`, `/layouts`, `/marks` and `/renumbered` among them, are listed under [Entry points](#entry-points) in the API section.
+`@johnmorrisdotca/tsunagi/levels-4` から `/levels-30`、`/levels-portals`、`/layouts`、`/marks`、`/renumbered` などのエントリーポイントは、[エントリーポイント](docs/guides/ja/entry-points.md)に一覧があります。
 
-### Levels with portals
+[Portals and the level of the day](docs/guides/portals-and-daily.md) describes the second set of levels and how today's level is chosen.
 
-A portal is two rings inside the board: a line that goes into one comes out of the other, going the same way on, and both rings are cells it fills. A second set of levels is made of boards with them: 32 a size at 5×5 to 10×10, 12×12 and 15×15, in two blocks of sixteen, opened a block at a time like the others and numbered from 1 in their own set. A record that keeps a level by one number keeps a portal level as `levelSeed("portals", n)`. How a portal is written in a layout code, the rules `checkTsunagiAnswer` holds it to, and the layouts that are refused are in [docs/PORTALS.md](docs/PORTALS.md).
-
-### The level of the day
-
-```ts
-import { dailyTsunagiLevel, tsunagiDay } from "@johnmorrisdotca/tsunagi";
-
-dailyTsunagiLevel(7, new Date());      // a level number, 1 to 256: today's at 7×7
-dailyTsunagiLevel(7, "2026-10-01");    // the same level for that day, from its text
-tsunagiDay(new Date());                // "2026-10-01": the day, counted in UTC
-```
-
-The levels are fixed, so the level of the day needs no seed and no server: it is a pure function of the date and the size, the same for everybody on every machine, which is what lets two people compare a time on it. A day is counted in UTC, so it turns over at the same moment worldwide. Each size has a level of its own, and every level of a size comes up once before any comes up again (the size's count of levels, in days). It ignores which blocks a player has opened: today's level is open to everybody. The demo's **Today** button opens it.
+[ワープと今日の問題](docs/guides/ja/portals-and-daily.md)では、2つめの問題の一式と、今日の問題の決め方を説明しています。
 
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/tsunagi/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tsunagi/api.html) preserves export anchors.
 
-### Entry points
+[ドキュメント](https://johnmorrisdotca.github.io/tsunagi/docs/)には、英語と日本語のガイド、ページ内の検索、型の書き方、引数、戻り値、確認済みの例があり、`pnpm docs:site` がソースから作ります。[API の索引](https://johnmorrisdotca.github.io/tsunagi/api.html)は公開しているものへのアンカーを保ちます。
 
-Each concern is an entry of its own, so a page loads only what it uses. Importing any of them on a server is safe.
+[Entry points and first calls](docs/guides/entry-points.md) lists every import and the functions to learn first.
 
-| Import | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/tsunagi` | the rules, the solver, the generator, the levels' counts, and `game.ts`'s pure play functions: everything but the boards, the drawing and the page |
-| `@johnmorrisdotca/tsunagi/draw` | `drawTsunagi` and the rest of the drawing as SVG text, the colour sets, the boards, the style, and where everything sits in the drawing; no page needed |
-| `@johnmorrisdotca/tsunagi/play` | `mountTsunagi`: a level played in any element by touch, mouse and keyboard, with its buttons, words, zoom pad and events |
-| `@johnmorrisdotca/tsunagi/element` | the `TsunagiBoard` class behind `<tsunagi-board>`, to extend or to define under another name |
-| `@johnmorrisdotca/tsunagi/element/define` | defines `<tsunagi-board>` on the page, for its effect |
-| `@johnmorrisdotca/tsunagi/levels` | `loadTsunagiLevels(size, set)`, `loadEveryTsunagiLevel()`, `tsunagiLevelsOf(size, set)`, `tsunagiLevelOf(size, layout, set)`, each size fetched only when loaded |
-| `@johnmorrisdotca/tsunagi/tags` | `findTsunagiLevels`: levels by kind ([docs/TAGS.md](docs/TAGS.md)) |
-| `@johnmorrisdotca/tsunagi/levels-4` … `/levels-15`, `/levels-20`, `/levels-25`, `/levels-30` | one size's levels, `TSUNAGI_4` … `TSUNAGI_30`, as `[layout, answer]` pairs |
-| `@johnmorrisdotca/tsunagi/levels-portals` | the levels with portals, `TSUNAGI_PORTAL_LEVELS`: every size's in one entry |
-| `@johnmorrisdotca/tsunagi/layouts` | every level's board without its answer, `TSUNAGI_LAYOUTS` and `TSUNAGI_PORTAL_LAYOUTS` (by size, in level order): for a server that checks a solve or lists who solved which level, at about a third of the bytes of the levels |
-| `@johnmorrisdotca/tsunagi/marks` | `TSUNAGI_MARKS` (each level's 1 to 5), `TSUNAGI_ROLES` (each twist level's part in its block) and `TSUNAGI_PORTAL_MARKS` |
-| `@johnmorrisdotca/tsunagi/renumbered` | where each old level went when the levels were renumbered on 2026-09-26, for anyone who stored solves by number |
+[エントリーポイントと最初の呼び出し](docs/guides/ja/entry-points.md)には、すべての import 先と、最初に覚える関数があります。
 
-### The calls to learn first
+## Theming / 見た目の設定
 
-| Export | What it does |
-| --- | --- |
-| `decodeLayout(code, size)`, `encodeLayout(cells, walls, more)` | a layout's code and the `LinkLayout` it stands for: marbles (`ends`), cells, walls, waypoints, wrap, portals, hexagon |
-| `checkTsunagiAnswer(size, layout, answer)` | whether an answer joins every pair as the rules allow, in O(cells); `{ ok: true }` or the first reason it does not |
-| `noLines`, `pressAt`, `dragTo`, `dragThrough`, `dragFinger`, `letGo` | drawing, as a finger does it: each takes the lines drawn so far and returns new ones; `dragFinger` keeps the finger's `Reach` over the end of a line that has been through a portal |
-| `joined`, `allJoined`, `unjoinedPairs`, `filled`, `ownersOf` | what the lines drawn so far amount to |
-| `encodeLines`, `decodeLines` | lines half drawn, as a code, to keep a game and come back to it |
-| `countSolutions(layout, limit, budget)` | counts answers up to `limit`, within a `budget` of search steps (dead ends, from 13×13), and returns one |
-| `challengesOf`, `isTwist`, `twistRole`, `tsunagiMarks` | what a layout asks of a player, and a level's mark |
-| `newTsunagiGame`, `pressGame`, `dragGame`, `liftGame`, `undoGame`, `restartGame`, `checkGame`, `cheatGame` | a game in play as pure functions: lines, strokes, Undo, explosions, a stroke limit, Check and Cheat; each returns a new game |
-| `openTsunagiLevels`, `nextTsunagiLevel`, `firstUnsolvedTsunagiLevel`, `tsunagiBand` | which levels a player may open, which comes next, and which third of a size a level is in; each takes the set (`classic` or `portals`) last |
-| `dailyTsunagiLevel(size, date)`, `tsunagiDay(date)`, `isTsunagiDay(text)` | the level of the day at a size, from the date alone; a date as `YYYY-MM-DD` in UTC; whether a text is a real one |
+The drawing and the playable board are coloured by custom properties, and a page sets only the ones it wants different. [Theming](docs/guides/theming.md) lists every property with its light and dark values.
 
-The rest of the calls, by job, are in [docs/API-CALLS.md](docs/API-CALLS.md). Every function is pure: it returns new values and never changes what it was given.
+図と遊べる盤の色はカスタムプロパティで決まり、ページは変えたいものだけを指定します。[見た目の設定](docs/guides/ja/theming.md)に、すべてのプロパティとライトとダークの値があります。
 
-## Theming
+## Limits / 上限
 
-Nothing here is branded. The drawing and the playable board are coloured by custom properties, and a page sets only the ones it wants different. The plain `paper` board follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` forces one. The other boards (`wood`, `green`, `blue`, `red`, `black`) carry their own colours in both. The marbles' colours are not properties: they are a [colour set](#drawing-a-board), or one of your own.
+Sizes run from 4×4 to 30×30, and every limit with a name is exported. [Limits](docs/guides/limits.md) lists them all.
 
-**The drawing** (`drawTsunagi`), custom properties on `.tsunagi`; the dark values are those of the `paper` board:
+大きさは 4×4 から 30×30 までで、名前のある上限はすべて公開しています。すべての一覧は[上限](docs/guides/ja/limits.md)にあります。
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--tsu-paper` | the top of the board's paper | `#fbf8f1` | `#262a27` |
-| `--tsu-paper-deep` | the foot of the paper (the same, unless the board shades) | `#fbf8f1` | `#262a27` |
-| `--tsu-frame` | the frame round the board | `#a98954` | `#6b5632` |
-| `--tsu-grid` | the thin lines between cells | `#cfc6b2` | `#3f443f` |
-| `--tsu-ink` | walls, blocked cells, bridges and the board's rim | `#1f2320` | `#ece8dc` |
-| `--tsu-coordinate` | the row numbers and column letters | `#5b3d1c` | `#e8d3b6` |
-| `--tsu-shu` | the burst where an explosion took a line out | `#d9381e` | the same |
-| `--tsu-good` | a solved board's wash | `#2f7a4f` | the same |
-| `--tsu-font` | the numbers' type | the system's own | the same |
+## Accessibility / アクセシビリティ
 
-**The playable board** (`mountTsunagi` and `<tsunagi-board>`) wears the drawing's properties, and six of its own on `.tsunagi-play`:
+The board is labelled for screen readers, pairs can be told apart without colour, and it is played by touch, pointer or keyboard. [Accessibility](docs/guides/accessibility.md) says how.
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--tsp-ink` | text and a pressed button | `#1f2320` | `#ece8dc` |
-| `--tsp-muted` | the lines of words under the board | `#6b6f68` | `#a09d93` |
-| `--tsp-rule` | borders | `#ddd6c6` | `#3a3d38` |
-| `--tsp-surface` | the buttons and chips | `#fbf8f1` | `#1d201e` |
-| `--tsp-accent` | a warning in the words under the board | `#b5452c` | `#ff8a6b` |
-| `--tsp-good` | the progress line once the level is solved | `#2f7a4f` | `#6fcf97` |
+盤には画面読み上げ用のラベルがあり、色がなくても組を区別でき、タッチ、ポインター、キーボードで遊べます。詳しくは[アクセシビリティ](docs/guides/ja/accessibility.md)にあります。
 
-```css
-tsunagi-board, .tsunagi, .tsunagi-play { --tsu-ink: #2b2118; --tsp-accent: #8a1c1c; }
-```
-
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](./demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The drawing's parts carry classes and data attributes for anything a property cannot reach: see [Drawing a board](#drawing-a-board).
-
-## Limits
-
-All of these are held by tests, and the ones with a name are exported.
-
-| Limit | Value | Where |
-| --- | --- | --- |
-| Sizes | 4×4 to 30×30, one side of a square: 4 to 15, then 20, 25 and 30; the portal levels at 5×5 to 10×10, 12×12 and 15×15 | `TSUNAGI_SIZES`, `TSUNAGI_PORTAL_SIZES` |
-| Levels | each size's own, in blocks of sixteen | `TSUNAGI_LEVEL_COUNTS`, `TSUNAGI_BLOCK` |
-| Pairs on a board | eighty-two, one character each: `A` to `Z`, `0` to `9`, `a` to `z`, then twenty marks; a board of thirty-six or more has no waypoints | `PAIR_LETTERS`, `CAPITAL_PAIRS` |
-| Boards with a few lines | at most two thirds of the side | `sparseMost(size)` |
-| Answers counted | two, so that "many" costs no more than "two" | the `limit` argument of `countSolutions` |
-| The solver's work | none unless you give a `budget`; it is dead ends from 13×13 and search steps below | the `budget` argument of `countSolutions` and `countSolutionsSat` |
-| Which solver | the search below 13×13, SAT from 13×13 (and for any board with portals), a binary pair from 16×16 | `SAT_FROM_SIZE`, `SAT_BINARY_FROM_SIZE` |
-| The zoom pad | from 10×10, up to 3 times | `TSUNAGI_ZOOM_FROM`, `TSUNAGI_MOST_ZOOM` |
-| A day | `YYYY-MM-DD`, counted in UTC | `isTsunagiDay` |
-
-A generator runs only when asked. The check never searches: it is linear in the board's size.
-
-## Accessibility
-
-- **A screen reader hears the board.** The drawing is a group with a label (the size, or the label you give it), and each marble, bridge, waypoint and portal is an image with its own label naming its pair and where it is. Row and column marks are for sighted use and are hidden from a screen reader. The words are in English, Japanese and French (`language`), and follow the page's `lang`.
-- **Progress is announced.** Under the playable board, the progress line, the message line and the line that says what Check found are live regions, so a change in them is spoken without moving focus.
-- **Colour is never the only way to tell pairs apart.** `marks: "numbers"` puts each pair's number on its marbles; there is a colour-blind colour set; and every pair also has its own cells washed in its colour, so a line is told by where it goes as well as what it is called. Contrast follows the board you choose, and the plain `paper` board follows the device's light or dark setting.
-- **Touch and pointer.** Buttons and chips are at least 44 px high, and the board has `touch-action: none`, so a finger drawing a line never scrolls the page. A line is drawn by pointer events, captured on the press, so a drag that leaves the board still ends. Ctrl or Cmd with Z undoes.
-- **Reduced motion.** With `prefers-reduced-motion: reduce`, nothing in the drawing moves. The drawing cannot be selected, dragged or double-tapped into a selection.
-- **Keyboard.** Tab to the board, move with the arrow keys, and press Enter or Space on a marble to start a line. Arrow keys draw; Enter or Space finishes, and Escape cancels. Q and E reach the extra neighbours on hexagon boards. The cursor follows a line through portals and stays visible while zoomed. Row and column are announced.
-
-## Browser support
+## Browser support / ブラウザーの対応
 
 Any browser with ES2020 modules, custom elements, pointer events and CSS `aspect-ratio`: Chrome and Edge 88, Safari 15, Firefox 89, all from 2021 on. The element draws in the page's own DOM, with no shadow DOM and no CSS the page cannot reach. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width; Firefox is not in that run. The package itself (everything but the drawing and the page) needs no DOM: it runs in Node 22 or later (CI tests 22 and 24). Deno and Bun are not tested.
 
-## Languages
+ES2020 のモジュール、カスタム要素、ポインターイベント、CSS の `aspect-ratio` に対応したブラウザーで動きます（Chrome と Edge 88、Safari 15、Firefox 89。すべて2021年以降のものです）。要素はページ自身の DOM に描くので、シャドウ DOM はなく、ページが手の届かない CSS もありません。デモは、本物の Chromium でスマートフォンの幅（タッチ操作）と机の画面の幅、Safari のエンジンである WebKit でスマートフォンの幅で動かしていて、Firefox はこの中に含みません。パッケージ自体（描画とページを除くすべて）は DOM が不要で、Node 22 以降で動きます（CI は22と24でテストします）。Deno と Bun はテストしていません。
+
+## Languages / 言語
 
 English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's (`fr-CA` and any other `fr-*` tag is French), and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`TSUNAGI_STRINGS`, read with `tsunagiSay`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/tsunagi/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these.
 
-## Roadmap
+英語、日本語、フランス語があり、`language` オプション、ホストの `lang`、またはページの `lang` で選びます（`fr-CA` などの `fr-*` のタグはフランス語です）。ページの `lang` が変わると合わせて変わります。デモには英語と日本語を選ぶ部品があり、初めて開いたときはブラウザーの言語を使います。作成ページと埋め込みページではフランス語も選べます。盤の言葉（`TSUNAGI_STRINGS`。`tsunagiSay` で読みます）は3つすべてにあります。**日本語とフランス語：あります。母語話者の確認はまだです。直しを歓迎します。** すべての言葉は、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) にあり、直すための [issue のひな形](https://github.com/johnmorrisdotca/tsunagi/issues/new?template=fix-a-translation.md)があります。ほかの言語は、自分の表を一緒に渡して使えます。
+
+## Roadmap / 今後の予定
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/tsunagi/issues):
 
+まだないものは次のとおりです。どれも [issue](https://github.com/johnmorrisdotca/tsunagi/issues) を歓迎します。
+
 - More keyboard tutorials for the portal and hexagon boards.
+  ワープと六角形の盤の、キーボードの練習の追加。
 - A command line: check an answer, count a board's answers, and print a level as text.
+  コマンドライン：解答を確かめる、盤の解の数を数える、問題を文字で表示する。
 
 Left out on purpose: levels made from a seed when the page opens (a fixed level is what lets times be compared), and any account, ranking or storage. A page keeps its own games: the events hand them over.
 
-## Making levels
+あえて入れていないもの：ページを開くときにシードから作る問題（時間を比べられるのは固定の問題だからです）と、アカウント、順位表、保存の機能です。ゲームの保存はページ側で行い、イベントでデータを受け取ります。
 
-Levels are found by seeded generators, proved to have exactly one answer, ordered by measured difficulty and written by scripts in `scripts/`, so the same run writes the same files and a level already published keeps its number. The commands, the two ways big boards are made (clues taken away, and a solver that learns from its dead ends), the numbers measured on one core of a desk on 2026-10-05, and what each size takes are in [docs/MAKING-LEVELS.md](docs/MAKING-LEVELS.md), which opens with the two commands that run it.
-
-## Architecture
+## Architecture / 設計
 
 The rules, the solver, the generator and the game in play are plain functions over short codes,
 with no DOM. The drawing is SVG text in an entry of its own, so a server that only checks an
 answer never loads it, and the page's part (the mount and the element) is another. Each size's
 levels is an entry of its own, so a page loads only the size it shows.
 
-The whole tree, with a line on each file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the main entry (`index.ts`) and the codes and rules it exports, the solver and the SAT solver behind it, the generators, the game in play, the drawing, the page, and a data file for each size of levels. Tests sit beside the code they test (`*.test.ts`, one `levels.<size>.test.ts` a size). `scripts/` makes the levels and the twists, builds the demo and its API reference page and checks the package as npm packs it; `demo/` is the playable page, and `e2e/` its browser tests.
+ルール、ソルバー、生成器、遊んでいる最中のゲームは、短いコードを扱うただの関数で、DOM を使いません。描画は専用のエントリーにある SVG の文字列なので、解答を確認するだけのサーバーは読み込みません。ページの部分（置く関数と要素）は別のエントリーです。大きさごとの問題もそれぞれ別のエントリーなので、ページは表示する大きさだけを読み込みます。
 
-## The name
+The whole tree, with a line on each file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); the [development guide](docs/guides/development.md#the-source-tree) sums it up.
+
+各ファイルを1行で説明した全体の構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（英語）にあります。まとめは[開発のガイド](docs/guides/ja/development.md#ソースの構成)にあります。
+
+## The name / 名前
 
 *Tsunagi* (繋ぎ) is Japanese for "joining", "a link": what holds two things
 together. It comes from the verb *tsunagu* (繋ぐ), to tie, to connect, to hold
 hands, and is said in three beats, *tsu-na-gi*. In the puzzle every pair of
 marbles is joined by its own line, and the lines together fill the board.
 
-## Where it comes from, and where it is used
+*繋ぎ*（つなぎ）は「つなぐこと」「結び付き」を意味する日本語で、2つのものを結ぶものを指します。動詞の「繋ぐ」（結ぶ、接続する、手をつなぐ）から来ていて、*つ・な・ぎ*の3拍で読みます。このパズルでは、すべての玉の組がそれぞれの線でつながり、線を合わせると盤が埋まります。
+
+## Where it comes from, and where it is used / 生まれた理由と、使われている場所
 
 Tsunagi was built for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began with. The line-joining puzzle was made there, level by level, each proved to have one answer and each checked on a server in O(cells); once it stood alone it seemed worth sharing.
 
-### Used by
+Tsunagi は [Itsutsu](https://itsutsu.com) のために作りました。自分のペースで遊ぶボードゲーム、パズル、カードゲーム、サイコロゲームのサイトです。*五つ*（いつつ）は「5」を意味する日本語で、このサイトが最初に始めた五目並べに由来します。線をつなぐパズルはそこで1問ずつ作り、それぞれの解が1つだと証明し、サーバーで O(cells) で確認していました。単独で使えるようになったので、公開する価値があると考えました。
+
+### Used by / 使っているところ
 
 - [Itsutsu](https://itsutsu.com), for its Tsunagi puzzle, every level and the check.
+  [Itsutsu](https://itsutsu.com)。Tsunagi のパズル、すべての問題と確認に使っています。
 
 Using Tsunagi in something? Open an *Add my project* issue and we will add you.
 
-### The family
+Tsunagi を何かに使っていますか。*Add my project* の issue を開いてください。こちらに追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Tsunagi is one of forty-one packages, each made for the same site, each at
@@ -852,43 +584,34 @@ Tsunagi is one of forty-one packages, each made for the same site, each at
 **This package is Tsunagi.** The demos of all forty-one share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 `pnpm check` runs Biome (Kazoku UI settings), strict TypeScript, the build, Vitest with a V8 coverage floor, and package and size checks. CI runs Playwright with axe and desktop screenshot checks.
 
 `pnpm check` で Biome（Kazoku UI の設定）、TypeScript の厳密な型チェック、ビルド、Vitest の V8 カバレッジ下限、パッケージとサイズを検証します。CI では Playwright でデモを操作し、axe の検査とスクリーンショット比較を行います。
 
-```sh
-pnpm install
-pnpm check
-pnpm lint           # Biome
-pnpm test:coverage  # Vitest + V8
-pnpm test:package   # pack, install and import it as somebody who installed it would
-pnpm exec playwright install chromium webkit
-TSUNAGI_TEST_PORT=8976 pnpm test:demo
-pnpm site           # build the demo into site/, as the Pages workflow publishes it
-pnpm test:frameworks  # the README's React, Vue, Svelte, Angular and plain-page examples, built from the tarball and played (needs the network)
-pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
-pnpm screenshots:readme  # retake the README's pictures (docs/images) from the built demo, in light and dark
-pnpm test:readme    # run every ts and js example in this README against the built package
-```
+The commands are in [Development](docs/guides/development.md).
 
-Refresh screenshots in CI's Linux x64 Playwright image. / 画像は CI の Linux x64 Playwright イメージ内で更新します。
+コマンドは[開発](docs/guides/ja/development.md)にあります。
 
-```sh
-TSUNAGI_TEST_PORT=8976 pnpm test:demo e2e/views.demo.mjs --project=chromium-desk --update-snapshots
-```
+## Contributing / 貢献
 
-## Contributing
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+[CONTRIBUTING.md](./CONTRIBUTING.md) を見てください。コマンドは[開発](#development--開発)にあります。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the check or the solver run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。確認やソルバーを長時間動かし続ける方法や、描画の外に出るマークアップは、公開の issue ではなく[セキュリティの方針](./SECURITY.md)に従って知らせてください。
+
+## Changes / 変更の記録
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md), newest first, with its date. A level keeps its number, its board and its answer from one release to the next, so a solve kept by any version is still the same solve, and a change to what the package exports follows semantic versioning. The releases, each with its tarball, are on the [releases page](https://github.com/johnmorrisdotca/tsunagi/releases).
 
-## Licence
+すべてのリリースは、新しい順に日付付きで [CHANGELOG.md](./CHANGELOG.md) に書いています。問題の番号、盤、解はリリースをまたいで変わらないので、どのバージョンで保存した解答も同じ解答です。パッケージが公開するものの変更は、セマンティックバージョニングに従います。各リリースとその tarball は[リリースのページ](https://github.com/johnmorrisdotca/tsunagi/releases)にあります。
+
+## Licence / ライセンス
 
 MIT, © John Morris. The levels are part of the package and under the same licence.
+
+MIT、© John Morris。問題はパッケージの一部で、同じライセンスです。

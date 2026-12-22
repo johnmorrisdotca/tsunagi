@@ -1,6 +1,6 @@
 # Tsunagi's architecture
 
-The source tree, file by file. A test (`src/architecture.test.js`) holds this tree to the files under `src/`, so it cannot fall behind the code. The summary is in the [README](../README.md#architecture).
+The source tree, file by file. A test (`src/architecture.test.js`) holds this tree to the files under `src/`, so it cannot fall behind the code. The summary is in the [README](../README.md#architecture--設計).
 
 The rules, the solver, the generator and the game in play are plain functions over short codes,
 with no DOM. The drawing is SVG text in an entry of its own, so a server that only checks an
