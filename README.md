@@ -185,9 +185,9 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 
 ## Use it in your project / プロジェクトで使う
 
-Tsunagi is three things, each usable without the others: **the puzzle** (rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text), and **the page** (a mounted board or a tag). The table under [Levels](#levels--問題) says which entry holds which. The examples are at 6×6.
+Tsunagi is three things, each usable without the others: **the puzzle** (rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text), and **the page** (a mounted board or a tag). The table in [Entry points](docs/guides/entry-points.md) says which entry holds which. The examples are at 6×6.
 
-Tsunagi は3つの部分でできていて、それぞれ単独で使えます。**パズル**（ルール、ソルバー、生成器、問題。文字列を扱うただの関数）、**描画**（SVG の文字列）、**ページ**（置いた盤やタグ）です。どのエントリーに何があるかは、[問題](#levels--問題)の下の説明にあります。例は 6×6 です。
+Tsunagi は3つの部分でできていて、それぞれ単独で使えます。**パズル**（ルール、ソルバー、生成器、問題。文字列を扱うただの関数）、**描画**（SVG の文字列）、**ページ**（置いた盤やタグ）です。どのエントリーに何があるかは、[エントリーポイント](docs/guides/ja/entry-points.md)の表にあります。例は 6×6 です。
 
 ### Install under another name / 別の名前でインストールする
 
@@ -267,9 +267,9 @@ Each way of using it is a file in [`examples/`](./examples), built, type-checked
 
 ## Examples / 使用例
 
-Each example is a whole recipe: copy it, and it works. Each is run against the built package (`pnpm test:readme`), so none is a guess, and output is shown under it. The shorter ways in, and the React, Vue, Svelte and Angular recipes, are under [Use it in your project](#use-it-in-your-project--プロジェクトで使う).
+Each example is a whole recipe: copy it, and it works. Each is run against the built package (`pnpm test:readme`), so none is a guess, and output is shown under it. The shorter ways in are in [More examples](docs/guides/more-examples.md), and the React, Vue, Svelte and Angular recipes are under [Use it in your project](#use-it-in-your-project--プロジェクトで使う).
 
-どの例も完全な作例で、コピーすればそのまま動きます。どれもビルドしたパッケージに対して実行しているので（`pnpm test:readme`）、当て推量のものはなく、出力はその下にあります。もっと短い始め方と、React、Vue、Svelte、Angular の作例は[プロジェクトで使う](#use-it-in-your-project--プロジェクトで使う)にあります。
+どの例も完全な作例で、コピーすればそのまま動きます。どれもビルドしたパッケージに対して実行しているので（`pnpm test:readme`）、当て推量のものはなく、出力はその下にあります。もっと短い始め方は[そのほかの例](docs/guides/ja/more-examples.md)に、React、Vue、Svelte、Angular の作例は[プロジェクトで使う](#use-it-in-your-project--プロジェクトで使う)にあります。
 
 ### Check an answer in Node / Node で解答を確かめる
 
