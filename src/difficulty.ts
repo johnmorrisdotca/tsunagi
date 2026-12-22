@@ -4,10 +4,9 @@ import { countSolutionsOfLevel } from "./solve.ts";
 import { stepTable } from "./steps.ts";
 
 /**
- * HOW HARD A TSUNAGI LEVEL IS, MEASURED. The owner, 2026-09-26, on 4×4 level 10 —
- * two straight rows and two empty pairs: "literally the easiest map we have…
- * it cannot be number 10, that would have to be number one". The levels were
- * ordered by solver effort alone, which a person does not feel: a board the
+ * HOW HARD A TSUNAGI LEVEL IS, MEASURED. A board of two straight rows and two
+ * empty pairs is among the easiest there are, and ordering by solver effort alone
+ * once put it tenth of its size. A person does not feel solver effort: a board the
  * solver settles in a few positions can still wind, and one it must search
  * can be all straight lines.
  *
@@ -19,7 +18,7 @@ import { stepTable } from "./steps.ts";
  *    way on (`branches`), and then how many positions it looked at (`nodes`).
  *    Where it never branched every step was forced, and all such boards count
  *    as no guessing alike: the positions it looked at then say only how big
- *    the board is, and at 4×4 twelve against thirteen put the owner's four straight
+ *    the board is, and at 4×4 twelve against thirteen put the four straight
  *    rows ninth.
  *  - NOT FORCED (25%): the share of the empty cells a person cannot fill by
  *    the one move a line's end has left, repeated until none is left. A board
@@ -30,8 +29,8 @@ import { stepTable } from "./steps.ts";
  * Each is turned into a percentile among the levels of one size, and the four
  * are blended by those weights into a score from 0 to 100: a level's place
  * among its own size's levels, not a number that means anything across sizes.
- * Measured by itsutsu-19 on the six hundred levels of 2026-09-26 and shown to
- * the owner before it was used; made here a module the level-making script
+ * The measure was tried on the six hundred levels of 2026-09-26 before it
+ * was used; it is a module the level-making script
  * (`scripts/tsunagi-levels.ts`) orders the levels by. Nothing on the site
  * runs it.
  */

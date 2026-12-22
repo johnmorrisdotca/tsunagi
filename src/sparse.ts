@@ -4,8 +4,8 @@ import type { Random } from "./random.ts";
 import { countSolutions } from "./solve.ts";
 
 /**
- * SPARSE BOARDS: the same size, fewer and longer lines. The owner, 2026-09-26: a
- * board harder without a new rule — "difficulty from distance". A board is
+ * SPARSE BOARDS: the same size, fewer and longer lines. A board
+ * harder without a new rule: the difficulty is in the distance. A board is
  * filled with lines as usual and proved to have one answer; then two lines
  * whose ends touch are joined into one, again and again, while the board keeps
  * exactly one answer, until no more than `sparseMost` are left. A joined line

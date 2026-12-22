@@ -16,7 +16,7 @@ import { countSolutions } from "./solve.ts";
 export { relettered, symmetryKey, transformed, turnsIn } from "./generate-symmetry.ts";
 
 /**
- * MAKING TSUNAGI LEVELS: the way the owner described it on 2026-09-26 — fill
+ * MAKING TSUNAGI LEVELS: fill
  * the grid with lines that never cross, keep each line's two ends as its
  * stones, rub the lines out, and keep only the layouts the solver proves have
  * exactly one answer.
