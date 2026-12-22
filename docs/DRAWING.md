@@ -1,6 +1,6 @@
 # The drawing's parts
 
-The classes, data attributes and groups of the SVG that `drawTsunagi` returns, for a page that styles it, finds a part of it or redraws a part of it. The options are in the [README](../README.md#drawing-a-board).
+The classes, data attributes and groups of the SVG that `drawTsunagi` returns, for a page that styles it, finds a part of it or redraws a part of it. The options are in the [README](../README.md#drawing-a-board--盤を描く).
 
 A custom board is a look of colours: `{ paper: "#fbf8f1" | ["#f0cf95", "#d3a662"], frame, grid, ink, coordinate }`.
 Every colour is also a custom property on `.tsunagi` (`--tsu-paper`,

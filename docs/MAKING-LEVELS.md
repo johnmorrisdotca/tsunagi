@@ -1,6 +1,6 @@
 # Making levels
 
-How the package's fixed levels were made, and how to make more. The summary is in the [README](../README.md#making-levels).
+How the package's fixed levels were made, and how to make more. The summary is in the [README](./guides/features.md#making-levels).
 
 ```sh
 node scripts/tsunagi-levels.ts 7              # 7×7 again: its twists placed, its marks measured, every board kept at its number
