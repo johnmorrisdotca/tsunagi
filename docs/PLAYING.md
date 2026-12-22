@@ -1,6 +1,6 @@
 # Playing a board in a page
 
-How `mountTsunagi` and `<tsunagi-board>` are played, and what is under the board. The options are in the [README](../README.md#playing-it-in-a-page).
+How `mountTsunagi` and `<tsunagi-board>` are played, and what is under the board. The options are in the [README](../README.md#playing-it-in-a-page--ページで遊ぶ).
 
 It plays the way the site does. Press a marble (or the end of a line) and drag to
 its partner; drag back over a line to shorten it, cell by cell; tap a marble to
