@@ -88,7 +88,7 @@ export const TSUNAGI_TAGS: readonly TsunagiTag[] = [
     "ぺあつなぎ",
     "Pair connection|connect the pairs|line puzzle",
     "ペアつなぎ|線つなぎ|せんつなぎ|点つなぎパズル",
-    "Relier les paires|puzzle de lignes",
+    "Relier les paires|puzzle de lignes|casse-tête de lignes",
   ),
   define(
     "square-grid",
@@ -119,7 +119,7 @@ export const TSUNAGI_TAGS: readonly TsunagiTag[] = [
     "ちゅうけいてん",
     "Waypoints|waypoint|checkpoints",
     "中継点|中継点あり|通過点|つうかてん",
-    "Étapes|points de passage",
+    "Points de passage|étapes",
   ),
   define(
     "portal",
@@ -138,10 +138,10 @@ export const TSUNAGI_TAGS: readonly TsunagiTag[] = [
   define("explosion", "ばくはつ", "Explosions|explosion", "爆発|爆弾|ばくだん", "Explosions"),
   define(
     "stroke-limit",
-    "ふですうのせいげん",
+    "ひっすうのせいげん",
     "Stroke limit|limited strokes|move limit",
     "筆数の制限|筆数制限|手数制限|てかずせいげん",
-    "Limite de traits",
+    "Traits limités|limite de traits",
   ),
   define(
     "few-lines",
