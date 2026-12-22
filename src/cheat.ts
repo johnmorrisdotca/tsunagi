@@ -2,7 +2,7 @@ import { CELL_BRIDGE, type LinkLayout } from "./code.ts";
 import { joined, type Lines, letGo, withoutPortalTail } from "./lines.ts";
 
 /**
- * CHEAT: one unfinished line drawn for the player, correctly. John,
+ * CHEAT: one unfinished line drawn for the player, correctly. The owner,
  * 2026-09-26: beyond Check, which only flashes the unjoined pairs, "a Cheat
  * button that draws one unfinished line correctly", offered only where
  * "Allow cheating" was chosen at set-up. Flow Free's hint does the same — it

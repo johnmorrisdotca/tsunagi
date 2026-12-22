@@ -1,7 +1,7 @@
 /**
  * THE 13×13, 14×14 AND 15×15 LEVELS, MADE ON A DESK: `node scripts/tsunagi-levels-big.ts [size…]`.
  *
- * John, 2026-10-01: "why is tsunagi missing the larger levels that went up to
+ * The owner, 2026-10-01: "why is tsunagi missing the larger levels that went up to
  * 15x15?" 12×12 was the ceiling because the search that proved a board has one
  * answer (`solve.ts`) ran out of positions on nearly every board of a size
  * above it; `solveSat.ts` learns from its dead ends instead, and from 13×13
