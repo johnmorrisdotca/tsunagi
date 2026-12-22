@@ -24,6 +24,15 @@
     "puzzle-generator",
     "puzzle-solver",
     "seeded-random",
+    "bridge-puzzle",
+    "wall-puzzle",
+    "search-tags",
+    "線つなぎ",
+    "点つなぎ",
+    "パズル",
+    "ロジックパズル",
+    "ワープ",
+    "六角形パズル",
     "svg",
     "typescript",
     "web-component",
@@ -76,6 +85,11 @@
       "types": "./dist/levels.d.ts",
       "import": "./dist/levels.js",
       "default": "./dist/levels.js"
+    },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "import": "./dist/tags.js",
+      "default": "./dist/tags.js"
     },
     "./levels-4": {
       "types": "./dist/levels/size4.data.d.ts",

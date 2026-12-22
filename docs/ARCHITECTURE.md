@@ -40,6 +40,7 @@ src/
 ├── game.ts           a game in play as pure functions: strokes, Undo, explosions, Check, Cheat, help
 ├── game-help.ts      the help a player may ask for, and the progress a game has made
 ├── levels.ts         the "/levels" entry: each size's levels, loaded when asked
+├── tags.ts           the "/tags" entry: what kind a level is, read from its board and its mark, and the search by kind
 ├── levelCounts.ts    how many levels each size has
 ├── daily.ts          the level of the day at a size, from the date alone
 ├── levelBlocks.ts    levels in blocks of sixteen, and which a player may open

@@ -34,6 +34,10 @@
       "en": "Load level collections",
       "ja": "問題集の読み込み"
     },
+    "./tags": {
+      "en": "Find levels by kind",
+      "ja": "問題を種類で探す"
+    },
     "./layouts": {
       "en": "Boards without answers",
       "ja": "解答なしの盤"
