@@ -2,11 +2,10 @@ import { CELL_BRIDGE, type LinkLayout, layoutNeighbours } from "./code.ts";
 import type { Lines } from "./lines.ts";
 
 /**
- * EXPLOSIONS: every so many strokes, a drawn line is broken. John's row: "a
- * drawn line broken or removed every so many moves", with a warning beat
- * before it and "which line is deterministic from the level seed and the
- * moves made", so two players making the same strokes on the same level meet
- * the same explosions, and nothing is left to a coin in the browser.
+ * EXPLOSIONS: after a warning beat, an explosion breaks or removes a drawn
+ * line at regular stroke counts. The board and the stroke count determine
+ * which line gets hit, so two players making the same strokes on the same
+ * level meet the same explosions.
  *
  * A stroke is a line let go having changed the board (`TsunagiSolve`'s lift).
  * After the `every`-th stroke, and every `every` after it, one line with
@@ -125,9 +124,8 @@ export function explosionAfter(layout: LinkLayout, givens: string, lines: Lines,
 
 /**
  * A level's explosions as the player chose to play them at set-up: as made,
- * SOFTENED — a boom in place of a blast, and half as often — or OFF. John's
- * row: "a set-up option to soften or switch them off". Either way the solve is
- * kept as helped (`solveHelp.ts`).
+ * SOFTENED — a boom in place of a blast, and half as often — or OFF. A solve
+ * with explosions softened or off counts as helped (`solveHelp.ts`).
  *
  * @param rule - The stored explosion rule, or null when none.
  * @param choice - The selected native explosion mode.

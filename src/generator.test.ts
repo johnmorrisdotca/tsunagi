@@ -16,10 +16,10 @@ import { keptView, zoomedAbout } from "./viewport.ts";
 /**
  * ONE GENERATOR FOR EVERY BOARD, PROVED. Every board it makes is put through the solver every level is proved by and the
  * check every solve is put through, here as well as inside it, and it has to make one in a browser's time. 13×13 to
- * 15×15 come first, since they are what it was asked for: those were pools run for hours on a desk.
+ * 15×15 come first because the original pools for those sizes took hours to make on a desk.
  */
 const SEEDS = [11, 23, 37];
-/** The slowest a board may take, in a test runner on a busy machine: what John would call a browser's time is well inside it. */
+/** The slowest a board may take, in a test runner on a busy machine: a browser's time is well inside it. */
 const A_BROWSERS_TIME_MS = 15_000;
 
 function proves(board: TsunagiBoard, options: GeneratorOptions = {}, seeds = SEEDS): number[] {
@@ -45,7 +45,7 @@ function proves(board: TsunagiBoard, options: GeneratorOptions = {}, seeds = SEE
   });
 }
 
-describe("the generator at 13×13 to 15×15, where it was asked for first", () => {
+describe("the generator at 13×13 to 15×15", () => {
   for (const size of [13, 14, 15]) {
     it(`makes a ${size}×${size} board of about a side's worth of lines, proved`, () => {
       for (const pairs of proves(squareBoard(size))) {

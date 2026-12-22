@@ -6,8 +6,8 @@ import { stepTable } from "./steps.ts";
 
 /**
  * MAKING TSUNAGI'S TWISTS, on a desk: boards with bridges, and boards with
- * walls and blocked cells (John, 2026-09-26, both chosen from the brainstorm;
- * bridges first). Like `generate.ts`, only the level script calls this, and a
+ * walls and blocked cells. Bridges come first in the ladder. Like
+ * `generate.ts`, only the level script calls this, and a
  * board is kept only when the solver proves it has exactly one answer — the one
  * it was made from.
  *
