@@ -2,7 +2,7 @@ import { CELL_BRIDGE, type LinkLayout, layoutNeighbours } from "./code.ts";
 import type { Lines } from "./lines.ts";
 
 /**
- * EXPLOSIONS: every so many strokes, a drawn line is broken. John's row: "a
+ * EXPLOSIONS: every so many strokes, a drawn line is broken. The owner's row: "a
  * drawn line broken or removed every so many moves", with a warning beat
  * before it and "which line is deterministic from the level seed and the
  * moves made", so two players making the same strokes on the same level meet
@@ -125,7 +125,7 @@ export function explosionAfter(layout: LinkLayout, givens: string, lines: Lines,
 
 /**
  * A level's explosions as the player chose to play them at set-up: as made,
- * SOFTENED — a boom in place of a blast, and half as often — or OFF. John's
+ * SOFTENED — a boom in place of a blast, and half as often — or OFF. The owner's
  * row: "a set-up option to soften or switch them off". Either way the solve is
  * kept as helped (`solveHelp.ts`).
  *

@@ -18,7 +18,7 @@ export type { Challenge, TwistRole };
 
 /**
  * WHAT A TSUNAGI LEVEL ASKS OF A PLAYER, read from its board: the challenges
- * on it, where it sits in its block's lesson, and how hard it measured. John,
+ * on it, where it sits in its block's lesson, and how hard it measured. The owner,
  * 2026-09-26: "at the bottom of every map, show the obstacles or difficulty
  * level in one row… so the user can see that the level they are on has certain
  * challenges", and of the block's last two: "users should know that the ninth
