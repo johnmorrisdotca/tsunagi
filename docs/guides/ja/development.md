@@ -27,3 +27,7 @@ Refresh screenshots in CI's Linux x64 Playwright image. / 画像は CI の Linux
 ```sh
 TSUNAGI_TEST_PORT=8976 pnpm test:demo e2e/views.demo.mjs --project=chromium-desk --update-snapshots
 ```
+
+### ソースの構成
+
+各ファイルを1行で説明した全体の構成は [docs/ARCHITECTURE.md](../../ARCHITECTURE.md)（英語）にあります。メインのエントリー（`index.ts`）とそれが公開するコードとルール、その背後のソルバーと SAT ソルバー、生成器、遊んでいるゲーム、描画、ページ、そして大きさごとの問題のデータファイルです。テストは対象のコードの横にあります（`*.test.ts`、大きさごとの `levels.<size>.test.ts`）。`scripts/` は問題と仕掛けを作り、デモと API リファレンスのページをビルドし、npm で配る形のパッケージを確かめます。`demo/` は遊べるページ、`e2e/` はそのブラウザーのテストです。

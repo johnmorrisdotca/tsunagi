@@ -21,7 +21,7 @@ description: すべての import 先と、最初に覚える関数です。
 | `@johnmorrisdotca/tsunagi/levels` | `loadTsunagiLevels(size, set)`、`loadEveryTsunagiLevel()`、`tsunagiLevelsOf(size, set)`、`tsunagiLevelOf(size, layout, set)`。大きさごとのデータは読み込むときにだけ取得します |
 | `@johnmorrisdotca/tsunagi/tags` | `findTsunagiLevels`：種類で問題を探します（[docs/TAGS.md](../../TAGS.md)、英語） |
 | `@johnmorrisdotca/tsunagi/levels-4` … `/levels-15`, `/levels-20`, `/levels-25`, `/levels-30` | 1つの大きさの問題 `TSUNAGI_4` … `TSUNAGI_30`。`[layout, answer]` の組です |
-| `@johnmorrisdotca/tsunagi/levels-portals` | ポータルのある問題 `TSUNAGI_PORTAL_LEVELS`。すべての大きさが1つのエントリーにあります |
+| `@johnmorrisdotca/tsunagi/levels-portals` | ワープのある問題 `TSUNAGI_PORTAL_LEVELS`。すべての大きさが1つのエントリーにあります |
 | `@johnmorrisdotca/tsunagi/layouts` | 解答なしのすべての問題の盤 `TSUNAGI_LAYOUTS` と `TSUNAGI_PORTAL_LAYOUTS`（大きさごと、問題順）。解けたかを確認するサーバーや、誰がどの問題を解いたかを一覧にするサーバー向けで、問題の約3分の1のバイト数です |
 | `@johnmorrisdotca/tsunagi/marks` | `TSUNAGI_MARKS`（各問題の1から5）、`TSUNAGI_ROLES`（仕掛けのある問題の、まとまりの中の役割）、`TSUNAGI_PORTAL_MARKS` |
 | `@johnmorrisdotca/tsunagi/renumbered` | 2026-09-26 に問題の番号を振り直したときに、古い問題がどこへ移ったか。番号で解答を保存していた人向けです |
@@ -30,9 +30,9 @@ description: すべての import 先と、最初に覚える関数です。
 
 | 公開しているもの | 働き |
 | --- | --- |
-| `decodeLayout(code, size)`, `encodeLayout(cells, walls, more)` | レイアウトのコードと、それが表す `LinkLayout`：玉（`ends`）、マス、壁、中継点、端がつながる盤、ポータル、六角形 |
+| `decodeLayout(code, size)`, `encodeLayout(cells, walls, more)` | レイアウトのコードと、それが表す `LinkLayout`：玉（`ends`）、マス、壁、中継点、巡る盤、ワープ、六角形 |
 | `checkTsunagiAnswer(size, layout, answer)` | 解答がルールどおりにすべての組をつないでいるかを O(cells) で調べ、`{ ok: true }` か、最初の理由を返します |
-| `noLines`, `pressAt`, `dragTo`, `dragThrough`, `dragFinger`, `letGo` | 指の操作と同じように描きます。それぞれ今までの線を受け取り、新しい線を返します。`dragFinger` は、ポータルを通った線の端の先に指の `Reach` を保ちます |
+| `noLines`, `pressAt`, `dragTo`, `dragThrough`, `dragFinger`, `letGo` | 指の操作と同じように描きます。それぞれ今までの線を受け取り、新しい線を返します。`dragFinger` は、ワープを通った線の端の先に指の `Reach` を保ちます |
 | `joined`, `allJoined`, `unjoinedPairs`, `filled`, `ownersOf` | 今までに引いた線がどうなっているか |
 | `encodeLines`, `decodeLines` | 描きかけの線をコードにして、ゲームを保存し、続きから遊びます |
 | `countSolutions(layout, limit, budget)` | `limit` まで、探索の手数の `budget`（13×13 以上では行き止まりの数）の範囲で解を数え、1つを返します |

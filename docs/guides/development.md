@@ -27,3 +27,7 @@ Refresh screenshots in CI's Linux x64 Playwright image. / 画像は CI の Linux
 ```sh
 TSUNAGI_TEST_PORT=8976 pnpm test:demo e2e/views.demo.mjs --project=chromium-desk --update-snapshots
 ```
+
+### The source tree
+
+The whole tree, with a line on each file, is in [docs/ARCHITECTURE.md](../ARCHITECTURE.md): the main entry (`index.ts`) and the codes and rules it exports, the solver and the SAT solver behind it, the generators, the game in play, the drawing, the page, and a data file for each size of levels. Tests sit beside the code they test (`*.test.ts`, one `levels.<size>.test.ts` a size). `scripts/` makes the levels and the twists, builds the demo and its API reference page and checks the package as npm packs it; `demo/` is the playable page, and `e2e/` its browser tests.

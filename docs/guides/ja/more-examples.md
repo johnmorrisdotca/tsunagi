@@ -163,9 +163,9 @@ board.addEventListener("tsunagi-solve", (event) => {
 });
 ```
 
-### ポータルのある問題を読み込む
+### ワープのある問題を読み込む
 
-2つめの問題の一式はポータルのある盤で、1つめと同じように大きさごとに読み込みます。
+2つめの問題の一式はワープのある盤で、1つめと同じように大きさごとに読み込みます。
 
 ```ts
 import { challengesOf, decodeLayout, levelCountOf } from "@johnmorrisdotca/tsunagi";

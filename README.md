@@ -5,7 +5,8 @@
 <p align="center"><strong>A line-joining logic puzzle for JavaScript and TypeScript.</strong><br>
 Join each pair of marbles with a line, every line its own, until the board is full. Layouts and answers as short codes, the rules a line keeps, a solver that counts answers, a seeded generator, walls, bridges, waypoints, portals and hexagon boards, a difficulty measure, and 2,368 levels from 4×4 to 30×30, and 256 more with portals, each proved to have exactly one answer. The board drawn as SVG, in colours or numbers, dots or lines, and played by touch, mouse and keyboard in any page with one call or one tag. No dependencies.</p>
 
-<p align="center" lang="ja">組になった玉を線で結び、盤をすべて埋めるロジックパズルです。</p>
+<p align="center" lang="ja">組になった玉を線で結び、盤をすべて埋めるロジックパズルです。<br>
+JavaScript と TypeScript で使えます。レイアウトと解答は短いコードで、線のルール、解を数えるソルバー、シード付きの生成器、壁、橋、中継点、ワープ、六角形の盤、難しさの尺度があります。4×4 から 30×30 までの 2,368 問と、ワープのある 256 問は、どれも解がちょうど1つだと証明しています。盤は SVG で、色か数字、点か線で描き、呼び出し1回かタグ1つで、どのページでもタッチ、マウス、キーボードで遊べます。依存パッケージはありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/tsunagi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/tsunagi/actions/workflows/ci.yml/badge.svg"></a>
@@ -38,12 +39,13 @@ Join each pair of marbles with a line, every line its own, until the board is fu
 </tr>
 </table>
 
-Tsunagi is the puzzle sometimes called Number Link, Arukone or Flow. It is
-played at [itsutsu.com](https://itsutsu.com/games/tsunagi), which this package
-was taken out of, and in [the demo](https://johnmorrisdotca.github.io/tsunagi/),
-with nothing to install.
+Tsunagi is a pair-linking puzzle: each pair of marbles is joined by its own
+line until the board is full. It is played at
+[itsutsu.com](https://itsutsu.com/games/tsunagi), which this package was taken
+out of, and in [the demo](https://johnmorrisdotca.github.io/tsunagi/), with
+nothing to install.
 
-Tsunagi は、ナンバーリンク、アルコネ、Flow とも呼ばれることがあるパズルです。このパッケージのもとになった [itsutsu.com](https://itsutsu.com/games/tsunagi) と、何もインストールしなくてよい[デモ](https://johnmorrisdotca.github.io/tsunagi/)で遊べます。
+Tsunagi は、組になった玉をそれぞれの線で結び、盤をすべて埋めるパズルです。このパッケージのもとになった [itsutsu.com](https://itsutsu.com/games/tsunagi) と、何もインストールしなくてよい[デモ](https://johnmorrisdotca.github.io/tsunagi/)で遊べます。
 
 ## In 30 seconds / 30秒で始める
 
@@ -78,9 +80,9 @@ And in a page, a level to play, by touch, mouse and keyboard, with nothing else 
 ## Who it is for / こんな人のために
 
 - **Puzzle sites and apps** that want Tsunagi with the rules already right: fixed levels everybody plays alike, a check a server can trust in O(cells), and the drawing a finger does (press, drag, let go) as pure functions.
-  **パズルのサイトやアプリ**：ルールが正しく実装された Tsunagi がほしい場合に使えます。全員が同じように遊ぶ固定の問題、O(cells) でサーバーが信頼できる確認、そして指の描く操作（押す、なぞる、離す）を副作用のない関数にしています。
+  **パズルのサイトやアプリ**：ルールが正しく実装された Tsunagi がほしい場合に使えます。全員が同じように遊ぶ固定の問題、O(cells) でサーバーが信頼できる確認、そして指で線を引く操作（押す、なぞる、離す）を副作用のない関数にしています。
 - **Anyone making line puzzles of their own**, who wants a solver that counts answers, a generator that makes boards with exactly one, and the twists (walls, bridges, waypoints, a board that wraps, hexagons) to vary them.
-  **自分で線のパズルを作る人**：解の数を数えるソルバー、解がちょうど1つの盤を作る生成器、変化をつける仕掛け（壁、橋、中継点、端がつながる盤、六角形）があります。
+  **自分で線のパズルを作る人**：解の数を数えるソルバー、解がちょうど1つの盤を作る生成器、変化をつける仕掛け（壁、橋、中継点、巡る盤、六角形）があります。
 - **Pages that just want the board**: it draws itself as SVG text (colours or numbers on the marbles, dots or lines, four colour sets, six boards), and plays itself in an element or one function call, with Undo, Restart, Check, Cheat, the zoom pad a big board needs, and its words in English, Japanese and French.
   **盤だけがほしいページ**：盤は SVG の文字列として描かれ（玉は色か数字、点か線、4つの色の組、6種類の盤）、要素1つか関数1回で遊べます。元に戻す、やり直す、確かめる、ヒント、大きな盤に必要な拡大の操作があり、言葉は英語、日本語、フランス語です。
 
@@ -151,7 +153,7 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/wrap-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/wrap-desk-light.webp" alt="A finished 6×6 level on red whose edges join, with the far edge faded round it and a dashed rim" width="300">
 </picture>
-<br><em><strong>A board that wraps.</strong> A line leaving one side comes back on the opposite one.<br><strong>端がつながる盤。</strong> 一方の端から出た線は、反対の端から戻ってきます。</em>
+<br><em><strong>A board that wraps.</strong> A line leaving one side comes back on the opposite one.<br><strong>巡る盤。</strong> 一方の端から出た線は、反対の端から戻ってきます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -167,7 +169,7 @@ Every picture is a real board, drawn by the package, taken from [the demo](https
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/portals-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tsunagi/main/docs/images/portals-desk-light.webp" alt="A finished 7×7 level with portals: two purple rings marked α, one where a line goes in and one where it comes out" width="300">
 </picture>
-<br><em><strong>Portals.</strong> A line that goes into one ring comes out of the other.<br><strong>ポータル。</strong> 一方の輪に入った線は、もう一方から出てきます。</em>
+<br><em><strong>Portals.</strong> A line that goes into one ring comes out of the other.<br><strong>ワープ。</strong> 一方の輪に入った線は、もう一方から出てきます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -365,7 +367,7 @@ console.log(nextTsunagiLevel(7, solved));    // the level to offer next
 
 [More examples](docs/guides/more-examples.md) covers the API alone on a server, one tag with no bundler, a page with nothing else, a server that keeps no answers, drawing a board as SVG, a look of your own, a game as pure functions, keeping a game, listening to the board and loading the levels with portals.
 
-[そのほかの例](docs/guides/ja/more-examples.md)には、サーバーで API だけを使う方法、ビルドツールなしのタグ1つ、ほかに何もないページ、解答を持たないサーバー、盤の SVG の描画、自分の見た目、関数で扱うゲーム、途中のゲームの保存、盤のイベントの受け取り、ポータルのある問題の読み込みがあります。
+[そのほかの例](docs/guides/ja/more-examples.md)には、サーバーで API だけを使う方法、ビルドツールなしのタグ1つ、ほかに何もないページ、解答を持たないサーバー、盤の SVG の描画、自分の見た目、関数で扱うゲーム、途中のゲームの保存、盤のイベントの受け取り、ワープのある問題の読み込みがあります。
 
 ## The puzzle / パズル
 
@@ -380,7 +382,7 @@ when every pair is joined every cell is filled. A level has exactly one answer.
 
 The twists are walls, bridges, waypoints, wrap, portals, hexagons, sparse boards, explosions and strokes. [Features](docs/guides/features.md#the-puzzle) says what each one does.
 
-仕掛けは、壁、橋、中継点、端がつながる盤、ポータル、六角形、線の少ない盤、爆発、筆数です。それぞれの働きは[機能](docs/guides/ja/features.md#パズル)にあります。
+仕掛けは、壁、橋、中継点、巡る盤、ワープ、六角形、線の少ない盤、爆発、筆数です。それぞれの働きは[機能](docs/guides/ja/features.md#パズル)にあります。
 
 ## Drawing a board / 盤を描く
 
@@ -410,7 +412,7 @@ The entry points, `@johnmorrisdotca/tsunagi/levels-4` to `/levels-30`, `/levels-
 
 [Portals and the level of the day](docs/guides/portals-and-daily.md) describes the second set of levels and how today's level is chosen.
 
-[ポータルと今日の問題](docs/guides/ja/portals-and-daily.md)では、2つめの問題の一式と、今日の問題の決め方を説明しています。
+[ワープと今日の問題](docs/guides/ja/portals-and-daily.md)では、2つめの問題の一式と、今日の問題の決め方を説明しています。
 
 ## API
 
@@ -459,7 +461,7 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 まだないものは次のとおりです。どれも [issue](https://github.com/johnmorrisdotca/tsunagi/issues) を歓迎します。
 
 - More keyboard tutorials for the portal and hexagon boards.
-  ポータルと六角形の盤の、キーボードの練習の追加。
+  ワープと六角形の盤の、キーボードの練習の追加。
 - A command line: check an answer, count a board's answers, and print a level as text.
   コマンドライン：解答を確かめる、盤の解の数を数える、問題を文字で表示する。
 
@@ -476,9 +478,9 @@ levels is an entry of its own, so a page loads only the size it shows.
 
 ルール、ソルバー、生成器、遊んでいる最中のゲームは、短いコードを扱うただの関数で、DOM を使いません。描画は専用のエントリーにある SVG の文字列なので、解答を確認するだけのサーバーは読み込みません。ページの部分（置く関数と要素）は別のエントリーです。大きさごとの問題もそれぞれ別のエントリーなので、ページは表示する大きさだけを読み込みます。
 
-The whole tree, with a line on each file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the main entry (`index.ts`) and the codes and rules it exports, the solver and the SAT solver behind it, the generators, the game in play, the drawing, the page, and a data file for each size of levels. Tests sit beside the code they test (`*.test.ts`, one `levels.<size>.test.ts` a size). `scripts/` makes the levels and the twists, builds the demo and its API reference page and checks the package as npm packs it; `demo/` is the playable page, and `e2e/` its browser tests.
+The whole tree, with a line on each file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); the [development guide](docs/guides/development.md#the-source-tree) sums it up.
 
-各ファイルを1行で説明した全体の構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（英語）にあります。メインのエントリー（`index.ts`）とそれが公開するコードとルール、その背後のソルバーと SAT ソルバー、生成器、遊んでいるゲーム、描画、ページ、そして大きさごとの問題のデータファイルです。テストは対象のコードの横にあります（`*.test.ts`、大きさごとの `levels.<size>.test.ts`）。`scripts/` は問題と仕掛けを作り、デモと API リファレンスのページをビルドし、npm で配る形のパッケージを確かめます。`demo/` は遊べるページ、`e2e/` はそのブラウザーのテストです。
+各ファイルを1行で説明した全体の構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（英語）にあります。まとめは[開発のガイド](docs/guides/ja/development.md#ソースの構成)にあります。
 
 ## The name / 名前
 

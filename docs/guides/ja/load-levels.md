@@ -7,7 +7,7 @@ description: 問題を大きさごとに読み込み、解答なしの盤をサ�
 
 ## 大きさごとか、必要なときに読む
 
-対応する大きさのエントリーに盤と解答の組があります。levelsでは必要な大きさを読みます。tsunagiLevelsOfやtsunagiLevelOfの前にloadTsunagiLevelsを待ちます。ポータルには別のセットがあります。
+対応する大きさのエントリーに盤と解答の組があります。levelsでは必要な大きさを読みます。tsunagiLevelsOfやtsunagiLevelOfの前にloadTsunagiLevelsを待ちます。ワープには別のセットがあります。
 
 ```ts
 import {loadTsunagiLevels,tsunagiLevelOf} from "@johnmorrisdotca/tsunagi/levels";
