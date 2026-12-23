@@ -27,9 +27,9 @@ export function levelSuite(size: number): void {
         solves = tsunagiLevelsOf(size).map(([givens, answer]) =>
           countSolutionsOfLevel(decodeLayout(givens, size)!, answer),
         );
-        // From 13×13 each proof is a SAT search (`solveSat.ts`): a second or so a level, and a runner is slower than a desk.
+        // From 13×13 each proof is a SAT search (`solveSat.ts`): a second or so a level. The limit is only there to end a run that hangs: a busy runner has taken 300 s for 12×12 and 805 s for 30×30.
       },
-      size >= 13 ? 900_000 : 240_000,
+      1_800_000,
     );
 
     it("has as many levels as the board of levels counts, in whole blocks of sixteen, and at least fifty", () => {
