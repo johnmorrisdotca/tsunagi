@@ -34,7 +34,7 @@ const WORDS = {
     pageDocs: "Docs",
     pageApi: "API reference",
     pitch:
-      "Join each pair of marbles with a line. Lines never cross, and when every pair is joined, every cell is filled. Draw with a finger or the mouse, from a marble or from the end of a line.",
+      "A logic puzzle: join each pair with a line, without the lines crossing.",
     name: "Tsunagi (繋ぎ) is Japanese for joining, a link.",
     nameLink: "About the name",
     size: "Size",
@@ -91,7 +91,7 @@ const WORDS = {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
     pitch:
-      "同じ色の玉どうしを線でつなぎます。線は交差できません。すべての組をつなぐと、すべてのマスが埋まります。玉か線の端から、指やマウスでなぞって描きます。",
+      "玉の組を、交わらない線で結ぶロジックパズルです。",
     name: "「繋ぎ」は、つなぐこと、つながりという意味です。",
     nameLink: "名前について（英語）",
     size: "大きさ",

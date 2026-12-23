@@ -29,7 +29,7 @@ const NOTICE = "https://github.com/johnmorrisdotca/tsunagi/blob/main/LICENSE";
 const NAMES = { en: "Tsunagi 繋ぎ", ja: "繋ぎ Tsunagi" };
 const INDEX_TEXTS = {
   en: { name: NAMES.en, what: "connect-the-pairs line puzzle", description: "Play Tsunagi, the line-joining logic puzzle: 2,368 levels from 4×4 to 30×30 and 256 more with portals, each with exactly one answer, with walls, bridges, waypoints, wrap and hexagon boards. Free and open source, in English and Japanese." },
-  ja: { name: NAMES.ja, what: "同じ玉を線でつなぐパズル", description: "玉の組を線でつなぐ論理パズルです。4×4から30×30までの2,368問と、ワープのある256問があり、どの問題も答えは一つです。壁、橋、通過点、端と端がつながる盤、六角形の盤もあります。英語と日本語で使える、無料のオープンソースです。" },
+  ja: { name: NAMES.ja, what: "同じ玉を線でつなぐパズル", description: "玉の組を線でつなぐロジックパズルです。4×4から30×30までの2,368レベルと、ワープのある256レベルがあり、どのレベルも答えは一つです。壁、橋、中継点、巡る盤、六角形の盤もあります。英語と日本語で使える、無料のオープンソースです。" },
 };
 const BUILDER_TEXTS = {
   en: { name: NAMES.en, what: "build a line-puzzle embed", description: "Choose a fixed or daily line puzzle, preview it and copy the embed code." },
@@ -38,7 +38,7 @@ const BUILDER_TEXTS = {
 const credits = pageCreditsHtml(
   {
     en: "The levels are this package's own work, under the MIT licence.",
-    ja: "問題はこのパッケージで作ったものです（MITライセンス）。",
+    ja: "レベルはこのパッケージで作ったものです（MITライセンス）。",
   },
   { href: NOTICE },
 );
