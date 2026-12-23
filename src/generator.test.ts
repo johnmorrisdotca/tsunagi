@@ -13,29 +13,39 @@ import { countSolutions, SAT_BINARY_FROM_SIZE, SAT_FROM_SIZE } from "./solve.ts"
 import { countSolutionsSat } from "./solveSat.ts";
 import { keptView, zoomedAbout } from "./viewport.ts";
 
-/**
- * ONE GENERATOR FOR EVERY BOARD, PROVED. Every board it makes is put through the solver every level is proved by and the
- * check every solve is put through, here as well as inside it, and it has to make one in a browser's time. 13×13 to
- * 15×15 come first, since they are what it was asked for: those were pools run for hours on a desk.
- */
+/** Recheck generated boards with fixed seeds and a search budget for each solver. */
 const SEEDS = [11, 23, 37];
-/** The slowest a board may take, in a test runner on a busy machine (a GitHub runner has taken 15.5 s): a browser's time is well inside it. */
-const A_BROWSERS_TIME_MS = 30_000;
+const SEARCH_NODES = 20_000;
+const SAT_CONFLICTS = 200_000;
+/** The most random numbers making one board may take, which grows with every path tried and every mend. */
+const GENERATOR_DRAWS = 100_000;
 
-function proves(board: TsunagiBoard, options: GeneratorOptions = {}, seeds = SEEDS): number[] {
-  return seeds.map((seed) => {
-    const began = performance.now();
-    const made = generateTsunagi(board, seededRandom(seed), options);
-    expect(performance.now() - began).toBeLessThan(A_BROWSERS_TIME_MS);
+function proves(board: TsunagiBoard, options: GeneratorOptions = {}): number[] {
+  return SEEDS.map((seed) => {
+    const source = seededRandom(seed);
+    let draws = 0;
+    const counted = () => {
+      draws += 1;
+      return source();
+    };
+    const made = generateTsunagi(board, counted, options);
+    expect(draws, `seed ${seed} made its board without running away`).toBeLessThan(GENERATOR_DRAWS);
     expect(made, `seed ${seed} made a board`).not.toBeNull();
     const layout = decodeLayout(made!.layout, board.size);
     expect(layout, "its code reads").not.toBeNull();
-    // Proved again here without being told the answer, by the solver that suits the board: a honeycomb's six ways and a big
-    // square's four lose the plain search (which runs for hours on them), so those are proved by the one that learns.
-    const learns = layout!.hex || board.size >= SAT_FROM_SIZE;
+    // Independently count answers with the same solver and encoding the generator uses for this board.
+    const portals = layout!.portalPairs.length > 0;
+    const learns = layout!.hex || board.size >= SAT_FROM_SIZE || portals;
     const solved = learns
-      ? countSolutionsSat(layout!, 2, 200_000, null, board.size >= SAT_BINARY_FROM_SIZE ? "binary" : "one-hot")
-      : countSolutions(layout!, 2);
+      ? countSolutionsSat(
+          layout!,
+          2,
+          SAT_CONFLICTS,
+          null,
+          board.size >= SAT_BINARY_FROM_SIZE || portals ? "binary" : "one-hot",
+        )
+      : countSolutions(layout!, 2, SEARCH_NODES);
+    expect(solved.gaveUp, `seed ${seed} finished its uniqueness check`).toBe(false);
     expect(solved.count, "it has exactly one answer").toBe(1);
     expect(encodeAnswer(solved.solution!), "and it is the one it was made from").toBe(made!.answer);
     expect(checkTsunagiAnswer(board.size, made!.layout, made!.answer)).toEqual({ ok: true });
@@ -45,7 +55,7 @@ function proves(board: TsunagiBoard, options: GeneratorOptions = {}, seeds = SEE
   });
 }
 
-describe("the generator at 13×13 to 15×15, where it was asked for first", () => {
+describe("the generator at 13×13 to 15×15", () => {
   for (const size of [13, 14, 15]) {
     it(`makes a ${size}×${size} board of about a side's worth of lines, proved`, () => {
       for (const pairs of proves(squareBoard(size))) {
@@ -98,11 +108,12 @@ it("repairs an ambiguous filling only when there is room for another pair", () =
   expect(countSolutions(decodeLayout(repaired.layout, size)!, 2).count).toBe(1);
 });
 
-// Each board is proved to have one answer; a CI machine has taken more than the default five seconds over the squares.
-describe("the same generator on every other board", { timeout: 60_000 }, () => {
-  it("makes every square from 3×3 up", () => {
-    for (let size = 3; size <= 12; size += 1) proves(squareBoard(size));
-  });
+describe("the same generator on every other board", () => {
+  for (let size = 3; size <= 12; size += 1) {
+    it(`makes a ${size}×${size} square`, () => {
+      proves(squareBoard(size));
+    });
+  }
 
   it("makes boards wider or taller than they are square", () => {
     proves(oblongBoard(3, 5));

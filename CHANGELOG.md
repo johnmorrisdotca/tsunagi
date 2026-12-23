@@ -7,6 +7,10 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+### Changed
+
+- The tests bound level proofs and board making by the amount of search, not by seconds, so a slow machine does not change a result. The package and its levels are unchanged. / テストは、問題の証明と盤の作成を、秒数ではなく調べる量で制限するようになりました。遅いパソコンでも結果は変わりません。パッケージの動きと問題のデータも変わりません。
+
 ## [1.11.0] - 2026-12-22
 
 ### Added
