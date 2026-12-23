@@ -23,12 +23,13 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
 
 /** A README section's text, from its heading to the next heading of the same level. */
-const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
+const section = (heading, text = readme) => {
+  const from = new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`).exec(text)?.index ?? -1;
   if (from < 0) throw new Error(`no “## ${heading}” in the README`);
-  const next = readme.indexOf("\n## ", from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
+  const next = text.indexOf("\n## ", from + 5);
+  return text.slice(from, next < 0 ? undefined : next);
 };
+const guide = (name) => readFileSync(`docs/guides/${name}.md`, "utf8");
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
 const rows = (text) =>
@@ -56,8 +57,9 @@ describe("the documents", () => {
     const exported = Object.keys(pkg.exports)
       .filter((key) => key !== "." && !/^\.\/levels-\d+$/.test(key))
       .map((key) => `${pkg.name}/${key.slice(2)}`);
-    for (const entry of exported) expect(readme, entry).toContain(`\`${entry}\``);
-    expect(readme).toContain(`\`${pkg.name}/levels-4\` … \`/levels-15\``);
+    const documented = readme + guide("entry-points");
+    for (const entry of exported) expect(documented, entry).toContain(`\`${entry}\``);
+    expect(documented).toContain(`\`${pkg.name}/levels-4\` … \`/levels-15\``);
     const sizes = Object.keys(pkg.exports)
       .filter((key) => /^\.\/levels-\d+$/.test(key))
       .map((key) => Number(key.slice(9)));
@@ -65,10 +67,11 @@ describe("the documents", () => {
   });
 
   it("name in the README every colour set, every board and every attribute of the element", () => {
+    const documented = readme + guide("play-in-a-page");
     for (const name of [...TSUNAGI_COLOUR_SET_NAMES, ...TSUNAGI_BOARD_NAMES])
-      expect(readme, name).toContain(`\`${name}\``);
+      expect(documented, name).toContain(`\`${name}\``);
     for (const attribute of TsunagiBoard.observedAttributes)
-      expect(readme, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
+      expect(documented, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
   });
 
   it("keep the family's stylesheet byte for byte, as its first line's hash says", () => {
@@ -197,7 +200,7 @@ describe("the README's promises", () => {
     const playLight = declarations(play.slice(0, play.indexOf("@media")));
     const playDark = declarations(play.slice(play.indexOf(':root[data-theme="dark"]')).split("}")[0]);
     const table = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", guide("theming")))
         .filter((row) => row[0].startsWith("`--"))
         .map((row) => [row[0].replace(/`/g, ""), row]),
     );
@@ -212,7 +215,7 @@ describe("the README's promises", () => {
   });
 
   it("states the limits as the code has them", () => {
-    const limits = section("Limits");
+    const limits = section("Limits", guide("limits"));
     expect(limits).toContain(`4×4 to ${Math.max(...TSUNAGI_SIZES)}×${Math.max(...TSUNAGI_SIZES)}`);
     expect(Math.min(...TSUNAGI_SIZES)).toBe(4);
     expect(PAIR_LETTERS).toHaveLength(82);
@@ -226,8 +229,8 @@ describe("the README's promises", () => {
 
   it("describes the level of the day as the code has it: a stride that is named, and every level of a size once before any twice", () => {
     expect(TSUNAGI_DAILY_STRIDE).toBe(97);
-    expect(readme).toContain("every level of a size comes up once before any comes up again");
-    expect(readme).toContain("`dailyTsunagiLevel(size, date)`");
+    expect(guide("portals-and-daily")).toContain("every level of a size comes up once before any comes up again");
+    expect(readme + guide("entry-points")).toContain("`dailyTsunagiLevel(size, date)`");
   });
 
   for (const [code, name] of [

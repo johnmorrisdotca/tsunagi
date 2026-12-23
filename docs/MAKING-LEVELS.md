@@ -1,6 +1,6 @@
 # Making levels
 
-How the package's fixed levels were made, and how to make more. The summary is in the [README](../README.md#making-levels).
+How the package's fixed levels were made, and how to make more. The summary is in the [README](./guides/features.md#making-levels).
 
 ```sh
 node scripts/tsunagi-levels.ts 7              # 7×7 again: its twists placed, its marks measured, every board kept at its number
@@ -109,15 +109,12 @@ The fixed levels stay as they are: every level keeps its number, its board and i
 
 Moved here from the README's "Levels".
 
-Every classic level was made once, by `scripts/tsunagi-levels.ts` (4×4 to 12×12),
-`scripts/tsunagi-levels-big.ts` (13×13 to 15×15) or `scripts/tsunagi-levels-huge.ts` (20×20 to 30×30).
-The tests check that every stored answer fills the board and that no two levels
-are the same board turned or mirrored. They reuse the completed uniqueness
-searches for the classic levels. The fixture records the counters used to
-measure difficulty and fingerprints the ordered level rows and solver sources.
-Run `node scripts/tsunagi-level-proofs.ts` to refresh it when those inputs change.
-
-Levels come in blocks of sixteen, each block no easier on average
+Every level was made once, by `scripts/tsunagi-levels.ts` (4×4 to 12×12),
+`scripts/tsunagi-levels-big.ts` (13×13 to 15×15) or `scripts/tsunagi-levels-huge.ts` (20×20 to
+30×30), and is proved again
+on every build: solved from scratch, it must have exactly one answer, the one
+stored, filling every cell, with no two levels the same board turned or
+mirrored. Levels come in blocks of sixteen, each block no easier on average
 than the one before, the fifteenth and sixteenth its twist; a block opens
 once every level of the one before is solved. `TSUNAGI_MARKS`
 (`@johnmorrisdotca/tsunagi/marks`) rates every level 1 to 5 from its measured

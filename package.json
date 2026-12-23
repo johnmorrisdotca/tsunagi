@@ -1,13 +1,12 @@
 {
   "name": "@johnmorrisdotca/tsunagi",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "description": "Tsunagi 繋ぎ — Connect-the-pairs line puzzle: seeded layouts, 2,368 hand-checked levels with unique answers, solver, walls, bridges, portals, hexagons and an SVG board. TypeScript, zero dependencies.",
   "keywords": [
     "arukone",
     "big-boards",
     "browser",
     "custom-element",
-    "flow-free",
     "flow-puzzle",
     "hexagon",
     "itsutsu",
@@ -24,6 +23,15 @@
     "puzzle-generator",
     "puzzle-solver",
     "seeded-random",
+    "bridge-puzzle",
+    "wall-puzzle",
+    "search-tags",
+    "線つなぎ",
+    "点つなぎ",
+    "パズル",
+    "ロジックパズル",
+    "ワープ",
+    "六角形パズル",
     "svg",
     "typescript",
     "web-component",
@@ -76,6 +84,11 @@
       "types": "./dist/levels.d.ts",
       "import": "./dist/levels.js",
       "default": "./dist/levels.js"
+    },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "import": "./dist/tags.js",
+      "default": "./dist/tags.js"
     },
     "./levels-4": {
       "types": "./dist/levels/size4.data.d.ts",
@@ -214,7 +227,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.5.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.10.0",
     "@playwright/test": "1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.19.2",

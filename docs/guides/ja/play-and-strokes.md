@@ -27,4 +27,4 @@ console.log(tsunagiProgress(game).joined,game.strokes);
 
 ## 同じ盤に進行を戻す
 
-線の保存は元の盤に対して確認し、不正ならnullです。橋やポータルもパッケージの進み方を使います。SVGの見える点だけでは保存の代わりになりません。[コード](codes-and-twists.md)を参照してください。
+線の保存は元の盤に対して確認し、不正ならnullです。橋やワープもパッケージの進み方を使います。SVGの見える点だけでは保存の代わりになりません。[コード](codes-and-twists.md)を参照してください。

@@ -1,7 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { writeFileSync } from "node:fs";
-import { summarizeProofs } from "../scripts/tsunagi-level-proofs.ts";
 import { checkTsunagiAnswer } from "./check.ts";
 import { decodeLayout, encodeAnswer, hexNeighboursOf, neighboursOf } from "./code.ts";
 import { difficultyScores, type LevelMeasure, measureSolved } from "./difficulty.ts";
@@ -23,20 +21,13 @@ import { countSolutionsOfLevel, type SolveCount } from "./solve.ts";
 export function levelSuite(size: number): void {
   describe(`tsunagi at ${size}×${size}`, () => {
     let solves: SolveCount[] = [];
-    beforeAll(
-      async () => {
-        await loadTsunagiLevels(size);
-        solves = tsunagiLevelsOf(size).map(([givens, answer]) =>
-          countSolutionsOfLevel(decodeLayout(givens, size)!, answer),
-        );
-        if (process.env.TSUNAGI_BASELINE_PROOFS) {
-          const record = summarizeProofs(size, tsunagiLevelsOf(size), solves);
-          writeFileSync(`${process.env.TSUNAGI_BASELINE_PROOFS}/${size}.json`, JSON.stringify(record));
-        }
-        // From 13×13 each proof is a SAT search (`solveSat.ts`): a second or so a level, and a runner is slower than a desk.
-      },
-      size >= 13 ? 900_000 : 240_000,
-    );
+    beforeAll(async () => {
+      await loadTsunagiLevels(size);
+      solves = tsunagiLevelsOf(size).map(([givens, answer]) =>
+        countSolutionsOfLevel(decodeLayout(givens, size)!, answer),
+      );
+      // From 13×13 each proof is a SAT search (`solveSat.ts`): a second or so a level. The limit is only there to end a run that hangs: a busy runner has taken 300 s for 12×12 and 805 s for 30×30.
+    }, 1_800_000);
 
     it("has as many levels as the board of levels counts, in whole blocks of sixteen, and at least fifty", () => {
       expect(tsunagiLevelsOf(size).length).toBe(TSUNAGI_LEVEL_COUNTS[size]);
