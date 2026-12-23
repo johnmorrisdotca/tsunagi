@@ -17,10 +17,19 @@ import { keptView, zoomedAbout } from "./viewport.ts";
 const SEEDS = [11, 23, 37];
 const SEARCH_NODES = 20_000;
 const SAT_CONFLICTS = 200_000;
+/** The most random numbers making one board may take, which grows with every path tried and every mend. */
+const GENERATOR_DRAWS = 100_000;
 
 function proves(board: TsunagiBoard, options: GeneratorOptions = {}): number[] {
   return SEEDS.map((seed) => {
-    const made = generateTsunagi(board, seededRandom(seed), options);
+    const source = seededRandom(seed);
+    let draws = 0;
+    const counted = () => {
+      draws += 1;
+      return source();
+    };
+    const made = generateTsunagi(board, counted, options);
+    expect(draws, `seed ${seed} made its board without running away`).toBeLessThan(GENERATOR_DRAWS);
     expect(made, `seed ${seed} made a board`).not.toBeNull();
     const layout = decodeLayout(made!.layout, board.size);
     expect(layout, "its code reads").not.toBeNull();
@@ -99,7 +108,7 @@ it("repairs an ambiguous filling only when there is room for another pair", () =
   expect(countSolutions(decodeLayout(repaired.layout, size)!, 2).count).toBe(1);
 });
 
-describe("the same generator on every other board", { timeout: 60_000 }, () => {
+describe("the same generator on every other board", () => {
   for (let size = 3; size <= 12; size += 1) {
     it(`makes a ${size}×${size} square`, () => {
       proves(squareBoard(size));

@@ -11,6 +11,9 @@ export default defineConfig({
   testMatch: "*.demo.mjs",
   fullyParallel: true,
   forbidOnly: true,
+  // Only ends a hung run: about ten times the slowest test on a CI runner.
+  timeout: 300_000,
+  expect: { timeout: 60_000 },
   reporter: "list",
   use: { baseURL: demoOrigin, reducedMotion: "reduce", locale: "en-US" },
   projects: [

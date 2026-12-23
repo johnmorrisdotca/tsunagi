@@ -17,6 +17,7 @@ import {
   tsunagiBand,
 } from "./levelCounts.ts";
 import { TSUNAGI_PORTAL_MARKS } from "./levels/marks.data.ts";
+import { LEVEL_SEARCH_LIMIT } from "./levels.suite.ts";
 import { loadTsunagiLevels, tsunagiLevelOf, tsunagiLevelsOf } from "./levels.ts";
 import { countSolutionsOfLevel, type SolveCount } from "./solve.ts";
 
@@ -30,9 +31,9 @@ describe.each(TSUNAGI_PORTAL_SIZES.map((size) => [size]))("the portal levels at 
   beforeAll(async () => {
     await loadTsunagiLevels(size, "portals");
     solves = tsunagiLevelsOf(size, "portals").map(([givens, answer]) =>
-      countSolutionsOfLevel(decodeLayout(givens, size)!, answer),
+      countSolutionsOfLevel(decodeLayout(givens, size)!, answer, 2, LEVEL_SEARCH_LIMIT),
     );
-  }, 600_000);
+  });
 
   it("has as many levels as the counts say, in whole blocks of sixteen", () => {
     expect(tsunagiLevelsOf(size, "portals").length).toBe(TSUNAGI_PORTAL_COUNTS[size]);
@@ -42,6 +43,7 @@ describe.each(TSUNAGI_PORTAL_SIZES.map((size) => [size]))("the portal levels at 
   it("proves every level has exactly one answer, the stored one, filling the board, and that the check takes it", () => {
     for (const [index, [givens, answer]] of tsunagiLevelsOf(size, "portals").entries()) {
       const solved = solves[index]!;
+      expect(solved.gaveUp, `level ${index + 1}'s proof ran past the search limit`).toBe(false);
       expect(solved.count, `level ${index + 1} has ${solved.count} answers`).toBe(1);
       expect(encodeAnswer(solved.solution!), `level ${index + 1}'s stored answer is not its answer`).toBe(answer);
       expect(answer).not.toContain(".");
