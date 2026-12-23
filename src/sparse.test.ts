@@ -8,9 +8,9 @@ import { countSolutions } from "./solve.ts";
 import { sparseCandidate } from "./sparse.ts";
 
 /**
- * HARDER WITHOUT NEW RULES: sparse boards make the paths longer by using fewer lines,
- * and the difficulty score orders them. A board can also limit the number of
- * strokes. Lifting a finger after changing a line spends one stroke.
+ * HARDER WITHOUT NEW RULES: sparse boards (few, long lines) and a stroke
+ * limit. A sparse board is harder from distance, chosen by the measure; the
+ * limit counts a stroke for each lift of the finger. Both serve as ladder blocks.
  */
 beforeAll(loadEveryTsunagiLevel);
 

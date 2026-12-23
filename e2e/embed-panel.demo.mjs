@@ -64,9 +64,11 @@ test("the code follows the grid, the level, the portals, the board and the size,
 
 test("the panel and its words follow the page's language", async ({ page }) => {
   await open(page);
+  await page.locator("kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator('label[for="embed-level"]')).toHaveText("レベル");
   await expect(page.locator(`${P} [part="copy"]`)).toHaveText(/コピー/);
+  await page.locator("kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator('label[for="embed-level"]')).toHaveText("Level");
 });

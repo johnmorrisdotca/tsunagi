@@ -1,8 +1,9 @@
 /**
  * TSUNAGI'S TWISTS INTO THE LADDER, for `scripts/tsunagi-levels.ts`.
  *
- * Each block ends with a small lesson in its twist. The fifteenth level
- * teaches it gently, and the harder sixteenth level tests it. Bridges come first,
+ * Levels come sixteen to a block, and the fifteenth and sixteenth levels of a
+ * block are its twist: the
+ * 15th teaches it gently, the 16th tests it. Bridges come first,
  * then walls (with blocked cells), waypoints and wrap; then each again in turn,
  * harder as the ladder climbs, bridges and walls tested together.
  *

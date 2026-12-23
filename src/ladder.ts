@@ -18,10 +18,10 @@ export type { Challenge, TwistRole };
 
 /**
  * WHAT A TSUNAGI LEVEL ASKS OF A PLAYER, read from its board: the challenges
- * on it, where it sits in its block's lesson, and how hard it measured. The row
- * below the board shows its challenges and difficulty so players know what the
- * level asks of them. The block's 15th level teaches its twist, and the 16th is
- * the hardest test of it.
+ * on it, where it sits in its block's lesson, and how hard it measured. A page
+ * shows these in one row under the board, so a player can see that a level has
+ * its own challenges, and that the 15th of a block is its lesson and the 16th
+ * the hardest.
  *
  * Imports carry their `.ts` so the level script can read the same rules.
  *

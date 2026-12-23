@@ -7,9 +7,23 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+### Changed
+
+- The tests bound level proofs and board making by the amount of search, not by seconds, so a slow machine does not change a result. The package and its levels are unchanged. / テストは、問題の証明と盤の作成を、秒数ではなく調べる量で制限するようになりました。遅いパソコンでも結果は変わりません。パッケージの動きと問題のデータも変わりません。
+
+## [1.11.0] - 2026-12-22
+
+### Added
+
+- `@johnmorrisdotca/tsunagi/tags`: find levels by kind, such as bridges, walls, portals, hexagons, big boards or easy ones, in English, Japanese or French. Level data and level numbers are unchanged. / `@johnmorrisdotca/tsunagi/tags` を追加しました。橋、壁、ワープ、六角形、大きい盤、易しい問題などの種類で、英語・日本語・フランス語から問題を探せます。問題のデータと番号は変わりません。
+
 ### Fixed
 
 - Saved lines obey walls and waypoints when a game is restored. / 保存したゲームを再開するときも、線は壁と経由マスのルールに従います。
+
+### Changed
+
+- The README is in English and Japanese, and its longer reference material is in guides under `docs/guides/`. / README を英語と日本語にし、詳しい内容は `docs/guides/` のガイドに移しました。
 
 ## [1.10.1] - 2026-12-06
 

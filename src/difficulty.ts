@@ -4,10 +4,9 @@ import { countSolutionsOfLevel } from "./solve.ts";
 import { stepTable } from "./steps.ts";
 
 /**
- * HOW HARD A TSUNAGI LEVEL IS, MEASURED. Four straight rows with forced moves
- * make the easiest 4×4 board. It moved from level 10 to level 1 when scoring
- * began to account for what players see. Early scores used solver effort
- * alone, which can differ from what a player sees. A board the
+ * HOW HARD A TSUNAGI LEVEL IS, MEASURED. A board of two straight rows and two
+ * empty pairs is among the easiest there are, and ordering by solver effort alone
+ * once put it tenth of its size. A person does not feel solver effort: a board the
  * solver settles in a few positions can still wind, and one it must search
  * can be all straight lines.
  *
@@ -30,7 +29,8 @@ import { stepTable } from "./steps.ts";
  * Each is turned into a percentile among the levels of one size, and the four
  * are blended by those weights into a score from 0 to 100: a level's place
  * among its own size's levels, not a number that means anything across sizes.
- * Measured by itsutsu-19 on the six hundred levels of 2026-09-26; made here a module the level-making script
+ * The measure was tried on the six hundred levels of 2026-09-26 before it
+ * was used; it is a module the level-making script
  * (`scripts/tsunagi-levels.ts`) orders the levels by. Nothing on the site
  * runs it.
  */

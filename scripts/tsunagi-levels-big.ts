@@ -1,10 +1,11 @@
 /**
  * THE 13×13, 14×14 AND 15×15 LEVELS, MADE ON A DESK: `node scripts/tsunagi-levels-big.ts [size…]`.
  *
- * These levels extend the ladder to 15×15. The search in `solve.ts` ran out
- * of positions on nearly every board above 12×12. From 13×13, `countSolutions`
- * uses `solveSat.ts`, which learns from its dead ends to prove a board has one
- * answer. This script turns the proved boards into levels.
+ * The levels above 12×12. 12×12 was the ceiling because the search that proved
+ * a board has one
+ * answer (`solve.ts`) ran out of positions on nearly every board of a size
+ * above it; `solveSat.ts` learns from its dead ends instead, and from 13×13
+ * `countSolutions` is that. This script turns what it found into levels.
  *
  * It reads the pools made in parallel by `scripts/tsunagi-pool.ts` — boards
  * of at most sixteen lines, each proved to have exactly one answer and

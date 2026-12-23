@@ -1,6 +1,6 @@
 # Levels with portals
 
-How portals are written, how the second set of levels is made, and the rules a portal keeps. The summary is in the [README](../README.md#levels-with-portals).
+How portals are written, how the second set of levels is made, and the rules a portal keeps. The summary is in the [README](./guides/portals-and-daily.md#levels-with-portals).
 
 A portal is two rings inside the board: a line that goes into one comes out of the other, going
 the same way on, and both rings are cells it fills. They are written after the cells and the walls,

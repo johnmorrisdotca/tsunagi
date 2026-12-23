@@ -2,9 +2,9 @@ import { CELL_BRIDGE, type LinkLayout } from "./code.ts";
 import { joined, type Lines, letGo, withoutPortalTail } from "./lines.ts";
 
 /**
- * CHEAT: the button draws one unfinished line as the answer has it. It is
- * offered only when cheating is enabled at set-up. Check flashes the unjoined
- * pairs. Flow Free's hint also draws one whole flow.
+ * CHEAT: one unfinished line drawn for the player, correctly. It goes beyond
+ * Check, which only flashes the unjoined pairs, and is offered only where
+ * "Allow cheating" was chosen at set-up.
  *
  * The line is the lowest-numbered pair not yet joined; where every pair is
  * joined but the board is wrong, the lowest whose line is not the answer's.

@@ -10,7 +10,7 @@ import { loadEveryTsunagiLevel, tsunagiLevelsOf } from "./levels.ts";
  */
 beforeAll(loadEveryTsunagiLevel);
 
-/** Four straight rows, each pair at its row's two ends and every move forced. */
+/** Four straight rows, each pair at its row's two ends: the easiest board there is. */
 const STRAIGHT_ROWS = { layout: "A..AB..BC..CD..D", answer: "AAAABBBBCCCCDDDD" };
 /** A board whose lines turn: three bends in the long A line. */
 const WINDING = { layout: ".ABCAD..D.BCE..E", answer: "AABCADBCDDBCEEEE" };
@@ -66,7 +66,7 @@ describe("the score", () => {
 });
 
 describe("the levels the site plays", () => {
-  it("puts four straight rows of forced moves at 4×4 level 1", () => {
+  it("makes the four straight rows 4×4 level 1", () => {
     const levels = tsunagiLevelsOf(4);
     const at = levels.findIndex(([layout]) => layout === STRAIGHT_ROWS.layout);
     expect(at + 1, "its level number").toBe(1);

@@ -35,7 +35,6 @@ test("a 20×20 is solved by dragging along its answer, and the drawing kept in p
   page,
 }) => {
   // Four hundred cells dragged one mouse step at a time: quick on the machine the browser runs on, slow through a remote browser's socket.
-  test.setTimeout(180_000);
   const level = levelOf(20, 1);
   await open(page, "?size=20&level=1");
   await solveByDragging(page, board(page), level);

@@ -1,6 +1,6 @@
 /**
- * TSUNAGI'S BLOCKS: its levels come sixteen at a time. Sixteen full blocks
- * hold 256 levels. A block opens once every level of the block before it is solved, the
+ * TSUNAGI'S BLOCKS: its levels come sixteen at a time. 16 blocks of
+ * 16 make 256. A block opens once every level of the block before it is solved, the
  * set-up shows one block at a time, and within a block levels rise, the 15th
  * and 16th its two hardest — the places a block's twist takes once twists exist.
  *

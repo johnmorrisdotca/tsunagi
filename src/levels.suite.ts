@@ -9,6 +9,9 @@ import { TSUNAGI_MARKS } from "./levels/marks.data.ts";
 import { loadTsunagiLevels, TSUNAGI_LEVEL_COUNTS, tsunagiBand, tsunagiLevelOf, tsunagiLevelsOf } from "./levels.ts";
 import { countSolutionsOfLevel, type SolveCount } from "./solve.ts";
 
+/** What one level's proof may spend: positions in the plain search, dead ends in the SAT search. The same on every machine. */
+export const LEVEL_SEARCH_LIMIT = 400_000;
+
 /**
  * EVERY TSUNAGI LEVEL OF ONE SIZE, PROVED AGAIN ON EVERY BUILD — the tests one
  * `levels.<size>.test.ts` runs, one file a size so vitest proves the sizes side
@@ -21,16 +24,13 @@ import { countSolutionsOfLevel, type SolveCount } from "./solve.ts";
 export function levelSuite(size: number): void {
   describe(`tsunagi at ${size}×${size}`, () => {
     let solves: SolveCount[] = [];
-    beforeAll(
-      async () => {
-        await loadTsunagiLevels(size);
-        solves = tsunagiLevelsOf(size).map(([givens, answer]) =>
-          countSolutionsOfLevel(decodeLayout(givens, size)!, answer),
-        );
-        // From 13×13 each proof is a SAT search (`solveSat.ts`): a second or so a level, and a runner is slower than a desk.
-      },
-      size >= 13 ? 900_000 : 240_000,
-    );
+    beforeAll(async () => {
+      await loadTsunagiLevels(size);
+      solves = tsunagiLevelsOf(size).map(([givens, answer]) =>
+        countSolutionsOfLevel(decodeLayout(givens, size)!, answer, 2, LEVEL_SEARCH_LIMIT),
+      );
+      // The search limit bounds the work. This time limit only ends a hung run: a busy runner has taken 834 s for 30×30.
+    }, 9_000_000);
 
     it("has as many levels as the board of levels counts, in whole blocks of sixteen, and at least fifty", () => {
       expect(tsunagiLevelsOf(size).length).toBe(TSUNAGI_LEVEL_COUNTS[size]);
@@ -41,6 +41,7 @@ export function levelSuite(size: number): void {
     it("proves every level has exactly one answer, the stored one, and that it fills the board", () => {
       for (const [index, [givens, answer]] of tsunagiLevelsOf(size).entries()) {
         const solved = solves[index]!;
+        expect(solved.gaveUp, `level ${index + 1}'s proof ran past the search limit`).toBe(false);
         expect(solved.count, `level ${index + 1} has ${solved.count} answers`).toBe(1);
         expect(encodeAnswer(solved.solution!), `level ${index + 1}'s stored answer is not its answer`).toBe(answer);
         expect(answer).not.toContain(".");

@@ -8,7 +8,7 @@
  * letters and some marks, for a board of dozens of pairs) — each letter exactly
  * twice, the two ends of one line — `#` for a blocked cell no line may enter, and `+` for a BRIDGE: a cell
  * two different lines cross, one straight across and one straight down, neither
- * turning on it, as on a Flow Free bridge. The letters are named
+ * turning on it. The letters are named
  * in the order their first stone is met reading left to right, top to bottom,
  * so one layout has one spelling.
  *
