@@ -13,6 +13,11 @@ nav {
 }
 @media (max-width: 480px) {
   nav {
+    min-height: 156px;
+  }
+}
+@media (max-width: 374px) {
+  nav {
     min-height: 210px;
   }
 }
