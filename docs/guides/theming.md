@@ -38,4 +38,4 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 tsunagi-board, .tsunagi, .tsunagi-play { --tsu-ink: #2b2118; --tsp-accent: #8a1c1c; }
 ```
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](../../demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The drawing's parts carry classes and data attributes for anything a property cannot reach: see [Drawing a board](../../README.md#drawing-a-board--盤を描く).
+The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, `family.css` from [`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui), the same one in every sibling's demo. The drawing's parts carry classes and data attributes for anything a property cannot reach: see [Drawing a board](../../README.md#drawing-a-board--盤を描く).

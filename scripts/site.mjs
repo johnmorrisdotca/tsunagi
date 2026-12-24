@@ -1,12 +1,9 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Tsunagi's own, the page's script and the
 // compiled library beside it.
-import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { build } from "esbuild";
-
-import { API_CSS, apiPage } from "./api.mjs";
+import { buildFamilyParts, familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -15,7 +12,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tsunagi";
@@ -112,23 +113,12 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 // The inherited light muted text is just below 4.5:1 on the page. The docs build copies this stylesheet.
-appendFileSync("site/family.css", "\n:root { --muted: #646861; }\n");
+writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n${"\n:root { --muted: #646861; }\n"}`);
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
-await build({
-  stdin: {
-    contents:
-      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n',
-    resolveDir: process.cwd(),
-  },
-  outfile: "site/kazoku-parts.js",
-  bundle: true,
-  format: "esm",
-  minify: true,
-  logLevel: "silent",
-});
+// The family header's parts, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
+await buildFamilyParts("site");
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
 await build({
   entryPoints: ["demo/embed-panel.js"],

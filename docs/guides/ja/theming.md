@@ -38,4 +38,4 @@ description: 図と遊べる盤のすべてのカスタムプロパティと、�
 tsunagi-board, .tsunagi, .tsunagi-play { --tsu-ink: #2b2118; --tsp-accent: #8a1c1c; }
 ```
 
-デモのページが実際の例です。緑のフェルトと布の札はファミリーのスタイルシート [`demo/family.css`](../../../demo/family.css) で、どのきょうだいのデモでも同じファイル（1バイトも違いません）で、テストがハッシュで確かめています。プロパティで変えられない部分には、図の各部品のクラスとデータ属性を使います。[盤を描く](../../../README.md#drawing-a-board--盤を描く)を見てください。
+デモのページが実際の例です。緑のフェルトと布の札はファミリーのスタイルシート（[`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui) の `family.css`）で、どのきょうだいのデモでも同じものです。プロパティで変えられない部分には、図の各部品のクラスとデータ属性を使います。[盤を描く](../../../README.md#drawing-a-board--盤を描く)を見てください。
