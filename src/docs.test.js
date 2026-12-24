@@ -72,7 +72,6 @@ describe("the documents", () => {
     for (const attribute of TsunagiBoard.observedAttributes)
       expect(documented, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
   });
-
 });
 
 describe("the README's promises", () => {

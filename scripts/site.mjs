@@ -113,7 +113,7 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 // The inherited light muted text is just below 4.5:1 on the page. The docs build copies this stylesheet.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n${"\n:root { --muted: #646861; }\n"}`);
+writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n:root { --muted: #646861; }\n`);
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
