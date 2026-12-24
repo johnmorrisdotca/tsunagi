@@ -20,7 +20,7 @@ body {
   }
 }
 .of {
-  color: var(--muted);
+  color: inherit;
   font-weight: 500;
 }
 .open {
