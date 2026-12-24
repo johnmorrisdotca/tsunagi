@@ -32,7 +32,7 @@ import { mountTsunagi } from "./dist/play-entry.js";
 const WORDS = {
   en: {
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "A logic puzzle: join each pair with a line, without the lines crossing.",
     name: "Tsunagi (繋ぎ) is Japanese for joining, a link.",
     nameLink: "About the name",
@@ -88,10 +88,10 @@ const WORDS = {
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "玉の組を、交わらない線で結ぶロジックパズルです。",
     name: "「繋ぎ」は、つなぐこと、つながりという意味です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     size: "大きさ",
     set: "レベルの種類",
     classic: "いつもの",

@@ -1,5 +1,5 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
       "minified": 80587,
@@ -14,20 +14,44 @@
       "gzip": 28617
     },
     "./element": {
-      "minified": 795288,
-      "gzip": 255903
+      "minified": 52859,
+      "gzip": 16347,
+      "chunks": {
+        "count": 17,
+        "minified": 742116,
+        "gzip": 240430,
+        "largestGzip": 40049
+      }
     },
     "./element/define": {
-      "minified": 795293,
-      "gzip": 255908
+      "minified": 52859,
+      "gzip": 16347,
+      "chunks": {
+        "count": 17,
+        "minified": 742121,
+        "gzip": 240429,
+        "largestGzip": 40049
+      }
     },
     "./levels": {
-      "minified": 689774,
-      "gzip": 223682
+      "minified": 52831,
+      "gzip": 16313,
+      "chunks": {
+        "count": 16,
+        "minified": 636149,
+        "gzip": 208060,
+        "largestGzip": 40022
+      }
     },
     "./tags": {
-      "minified": 702222,
-      "gzip": 228112
+      "minified": 52831,
+      "gzip": 16313,
+      "chunks": {
+        "count": 16,
+        "minified": 648296,
+        "gzip": 212337,
+        "largestGzip": 40022
+      }
     },
     "./levels-4": {
       "minified": 7815,

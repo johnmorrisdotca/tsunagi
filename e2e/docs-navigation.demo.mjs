@@ -31,6 +31,7 @@ test("API anchors lead through a reference and back to the native table", async 
   await page.locator("#main-decodeLayout h3 a").click();
   await expect(page.locator("h1")).toContainText("decodeLayout");
   await expect(page.locator("main")).toContainText("size");
+  await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await page.getByRole("link", { name: "デモ", exact: true }).click();
