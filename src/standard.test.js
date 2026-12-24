@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { STANDARD_VERSION, standardProblems } from "../scripts/check-standard.mjs";
 
-const RECORDED = { version: "2026-11-03", sha256: "f9197b71745fc6598e8bfb70c7265814b910a775fdf96c5b1b7ab2129772859f" };
+const RECORDED = { version: "2026-12-23", sha256: "36c90330c484c04fa4d332658c21e90c9310f9397bc4fa823e325de34eab97ec" };
 
 describe("the family's must-have list", () => {
   it("is kazoku-ui's check, byte for byte", () => {

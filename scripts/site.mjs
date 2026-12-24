@@ -3,6 +3,7 @@
 // compiled library beside it.
 import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
 import { API_CSS, apiPage } from "./api.mjs";
@@ -23,6 +24,45 @@ const ALT =
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E繋%3C/text%3E%3C/svg%3E";
 
+// What each page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words.
+const NOTICE = "https://github.com/johnmorrisdotca/tsunagi/blob/main/LICENSE";
+const NAMES = { en: "Tsunagi 繋ぎ", ja: "繋ぎ Tsunagi" };
+const INDEX_TEXTS = {
+  en: {
+    name: NAMES.en,
+    what: "connect-the-pairs line puzzle",
+    description:
+      "Play Tsunagi, the line-joining logic puzzle: 2,368 levels from 4×4 to 30×30 and 256 more with portals, each with exactly one answer, with walls, bridges, waypoints, wrap and hexagon boards. Free and open source, in English and Japanese.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "同じ玉を線でつなぐパズル",
+    description:
+      "玉の組を線でつなぐロジックパズルです。4×4から30×30までの2,368レベルと、ワープのある256レベルがあり、どのレベルも答えは一つです。壁、橋、中継点、巡る盤、六角形の盤もあります。英語と日本語で使える、無料のオープンソースです。",
+  },
+};
+const BUILDER_TEXTS = {
+  en: {
+    name: NAMES.en,
+    what: "build a line-puzzle embed",
+    description: "Choose a fixed or daily line puzzle, preview it and copy the embed code.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "線つなぎパズルの埋め込みを作る",
+    description: "決まった問題か今日の問題を選び、表示を確かめて、埋め込みコードをコピーできます。",
+  },
+};
+const credits = pageCreditsHtml(
+  {
+    en: "The levels are this package's own work, under the MIT licence.",
+    ja: "レベルはこのパッケージで作ったものです（MITライセンス）。",
+  },
+  { href: NOTICE },
+);
+const framed = (html, texts) =>
+  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
+
 const uses = [
   `import { TSUNAGI_7 } from "@johnmorrisdotca/tsunagi/levels-7";`,
   `checkTsunagiAnswer(7, layout, answer)  // { ok: true }`,
@@ -41,9 +81,8 @@ const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 const pageParts = {
   head: familyHead({
     id,
-    title: "Tsunagi 繋ぎ — Connect-the-pairs line puzzle",
-    description:
-      "Play Tsunagi, the line-joining logic puzzle: 2,368 levels from 4×4 to 30×30 and 256 more with portals, each with exactly one answer, with walls, bridges, waypoints, wrap and hexagon boards. Free and open source, in English and Japanese.",
+    title: pageTitle(INDEX_TEXTS.en),
+    description: INDEX_TEXTS.en.description,
     ogTitle: "Tsunagi 繋ぎ — Connect-the-pairs line puzzle",
     ogDescription:
       "Join each pair of marbles with a line, and fill the board. 2,368 levels and 256 with portals, each with one answer.",
@@ -63,9 +102,9 @@ const pageParts = {
   footer: familyFooter({ id }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
-const page = readFileSync("demo/index.html", "utf8").replace(
-  /<!-- family:([A-Za-z]+) -->/g,
-  (_match, key) => pageParts[key],
+const page = framed(
+  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
+  INDEX_TEXTS,
 );
 
 rmSync("site", { recursive: true, force: true });
@@ -81,7 +120,7 @@ publishThumbnails(".", "site");
 await build({
   stdin: {
     contents:
-      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n',
+      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n',
     resolveDir: process.cwd(),
   },
   outfile: "site/kazoku-parts.js",
@@ -107,20 +146,31 @@ console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
 cpSync("demo/embed", "site/embed", { recursive: true });
+// The embed page's small credit line, and the module that draws it.
+writeFileSync(
+  "site/embed/index.html",
+  readFileSync("demo/embed/index.html", "utf8").replace(
+    "<!--frame:credits-->",
+    pageCreditsHtml({ en: "Puzzle by Tsunagi (MIT)", ja: "パズル：Tsunagi（MIT）" }, { embed: true, href: NOTICE }),
+  ),
+);
+await build({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/kazoku-page-frame.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
 writeFileSync(
   "site/family-embed-builder.js",
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
-    id,
-    title: "Tsunagi · build a line-puzzle embed",
-    description: "Choose a fixed or daily line puzzle, preview it and copy the embed code.",
-  }),
+  head: familyHead({ id, title: pageTitle(BUILDER_TEXTS.en), description: BUILDER_TEXTS.en.description }),
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
@@ -131,5 +181,11 @@ const builderParts = {
 };
 writeFileSync(
   "site/builder.html",
-  readFileSync("demo/builder.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
+  framed(
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
+    BUILDER_TEXTS,
+  ),
 );
