@@ -192,6 +192,7 @@ test("keyboard changes forward JSON-safe native detail and copied frames fit a n
 test("the header's patches lay the board in that cloth, and the embed takes cloth= as board=", async ({ page }) => {
   await serve(page);
   await page.goto("/?lang=en");
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('button[data-cloth="red"]').click();
   await expect
     .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("tsunagi.page") ?? "{}").look?.board ?? null))

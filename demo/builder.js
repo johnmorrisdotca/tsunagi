@@ -11,7 +11,7 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Choose a line puzzle or a UTC daily level, preview it, and copy the code for your page.",
     name: "Tsunagi means joining in Japanese.",
     nameLink: "About the name",
@@ -25,7 +25,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "繋のパズル、またはUTCの日替わり問題を選び、表示を確認して、ページに埋め込むコードをコピーできます。",
     name: "「繋」は英語のjoiningに当たる日本語です。",
     nameLink: "名前について",

@@ -1,3 +1,16 @@
+:root {
+  --intro-room: 8.25rem;
+  --intro-room-wide: 6.75rem;
+}
+header .intro {
+  flex: 1 1 30rem;
+}
+/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
+@media (max-width: 999px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -42,7 +55,8 @@ main {
   align-items: center;
 }
 .family-bld-number input[type="number"] {
-  max-width: 100px;
+  width: 104px;
+  flex: none;
 }
 .family-bld-number input[type="range"] {
   flex: 1;
