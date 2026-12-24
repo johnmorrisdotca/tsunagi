@@ -28,12 +28,30 @@ const ICON =
 const NOTICE = "https://github.com/johnmorrisdotca/tsunagi/blob/main/LICENSE";
 const NAMES = { en: "Tsunagi 繋ぎ", ja: "繋ぎ Tsunagi" };
 const INDEX_TEXTS = {
-  en: { name: NAMES.en, what: "connect-the-pairs line puzzle", description: "Play Tsunagi, the line-joining logic puzzle: 2,368 levels from 4×4 to 30×30 and 256 more with portals, each with exactly one answer, with walls, bridges, waypoints, wrap and hexagon boards. Free and open source, in English and Japanese." },
-  ja: { name: NAMES.ja, what: "同じ玉を線でつなぐパズル", description: "玉の組を線でつなぐロジックパズルです。4×4から30×30までの2,368レベルと、ワープのある256レベルがあり、どのレベルも答えは一つです。壁、橋、中継点、巡る盤、六角形の盤もあります。英語と日本語で使える、無料のオープンソースです。" },
+  en: {
+    name: NAMES.en,
+    what: "connect-the-pairs line puzzle",
+    description:
+      "Play Tsunagi, the line-joining logic puzzle: 2,368 levels from 4×4 to 30×30 and 256 more with portals, each with exactly one answer, with walls, bridges, waypoints, wrap and hexagon boards. Free and open source, in English and Japanese.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "同じ玉を線でつなぐパズル",
+    description:
+      "玉の組を線でつなぐロジックパズルです。4×4から30×30までの2,368レベルと、ワープのある256レベルがあり、どのレベルも答えは一つです。壁、橋、中継点、巡る盤、六角形の盤もあります。英語と日本語で使える、無料のオープンソースです。",
+  },
 };
 const BUILDER_TEXTS = {
-  en: { name: NAMES.en, what: "build a line-puzzle embed", description: "Choose a fixed or daily line puzzle, preview it and copy the embed code." },
-  ja: { name: NAMES.ja, what: "線つなぎパズルの埋め込みを作る", description: "決まった問題か今日の問題を選び、表示を確かめて、埋め込みコードをコピーできます。" },
+  en: {
+    name: NAMES.en,
+    what: "build a line-puzzle embed",
+    description: "Choose a fixed or daily line puzzle, preview it and copy the embed code.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "線つなぎパズルの埋め込みを作る",
+    description: "決まった問題か今日の問題を選び、表示を確かめて、埋め込みコードをコピーできます。",
+  },
 };
 const credits = pageCreditsHtml(
   {
@@ -164,7 +182,10 @@ const builderParts = {
 writeFileSync(
   "site/builder.html",
   framed(
-    readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderParts[key]),
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
     BUILDER_TEXTS,
   ),
 );

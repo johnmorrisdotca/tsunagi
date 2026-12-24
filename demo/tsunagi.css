@@ -1,7 +1,7 @@
 /* Tsunagi's own look, after family.css: the settings, the board on its table, and the preview of a block. */
 :root {
-  --intro-room: 12rem;
-  --intro-room-wide: 7rem;
+  --intro-room: 7.75rem;
+  --intro-room-wide: 5.25rem;
 }
 /* Room kept for the longer of the two languages, so that switching moves nothing below: one line height for both alphabets, and the header's pills, the settings and the words above the board their tallest wrap. */
 body {

@@ -33,8 +33,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API reference",
-    pitch:
-      "A logic puzzle: join each pair with a line, without the lines crossing.",
+    pitch: "A logic puzzle: join each pair with a line, without the lines crossing.",
     name: "Tsunagi (繋ぎ) is Japanese for joining, a link.",
     nameLink: "About the name",
     size: "Size",
@@ -90,8 +89,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
-    pitch:
-      "玉の組を、交わらない線で結ぶロジックパズルです。",
+    pitch: "玉の組を、交わらない線で結ぶロジックパズルです。",
     name: "「繋ぎ」は、つなぐこと、つながりという意味です。",
     nameLink: "名前について（英語）",
     size: "大きさ",
