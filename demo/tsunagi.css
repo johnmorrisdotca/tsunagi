@@ -201,6 +201,9 @@ body {
 #board .tsp-hint {
   line-height: 1.35;
 }
+#board .tsp-hint {
+  min-height: 2.7em;
+}
 
 .embed-options {
   display: flex;
