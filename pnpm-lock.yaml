@@ -27,8 +27,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.17.1
-        version: 1.17.1(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^2.0.0
+        version: 2.0.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -383,8 +383,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kazoku-ui@1.17.1':
-    resolution: {integrity: sha512-/Q7Hj1YczYBUQWQ+oIGUVauCBKoLd5EMA+k5d3oexfYxRHM18oSQzAM0p0MmenDxzzzHJ4uYmUECRok0vtCAbg==}
+  '@johnmorrisdotca/kazoku-ui@2.0.0':
+    resolution: {integrity: sha512-vIiR+NqGsUe6gJd/YLtqQOM1pM54vnVb+vEtYxuIkI3KWyufnao9Ig0zXCSajHwPAFkkES7TCVdPpydeMcG1PA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -404,6 +404,11 @@ packages:
         optional: true
       typescript:
         optional: true
+
+  '@johnmorrisdotca/ludishtein@1.1.0':
+    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1566,12 +1571,16 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.17.1(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@2.0.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
+    dependencies:
+      '@johnmorrisdotca/ludishtein': 1.1.0
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.0
       pagefind: 1.5.2
       typescript: 5.9.3
+
+  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
