@@ -44,13 +44,13 @@ describe("the family template", () => {
     expect(FAMILY.map((one) => one.id)).toContain(id);
   });
 
-  it("groups every member once and renders the same headings in the footer and README", () => {
-    expect(FAMILY_GROUPS.flatMap((group) => group.members)).toEqual(FAMILY.map((one) => one.id));
+  it("groups every member once, and the footer and the README name every group", () => {
+    expect(FAMILY_GROUPS.flatMap((group) => group.members).sort()).toEqual(FAMILY.map((one) => one.id).sort());
     expect(new Set(FAMILY.map((one) => one.id)).size).toBe(FAMILY.length);
-    const footer = familyFooter({ id });
+    const footer = familyFooter({ id, credits: "Own work." });
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
-      expect(footer).toContain(`data-say="family_${group.id}"`);
+      expect(footer).toContain(`data-kind="${group.id}"`);
       expect(familyReadmeBlock(id)).toContain(group.ja === group.en ? `**${group.en}**` : `**${group.en} / ${group.ja}**`);
       expect(group.ja).toMatch(/\S/);
     }

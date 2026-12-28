@@ -14,42 +14,42 @@
       "gzip": 28617
     },
     "./element": {
-      "minified": 52859,
-      "gzip": 16347,
+      "minified": 108107,
+      "gzip": 32704,
       "chunks": {
         "count": 17,
-        "minified": 742116,
-        "gzip": 240430,
+        "minified": 686868,
+        "gzip": 224073,
         "largestGzip": 40049
       }
     },
     "./element/define": {
-      "minified": 52859,
-      "gzip": 16347,
+      "minified": 108112,
+      "gzip": 32703,
       "chunks": {
         "count": 17,
-        "minified": 742121,
-        "gzip": 240429,
+        "minified": 686868,
+        "gzip": 224073,
         "largestGzip": 40049
       }
     },
     "./levels": {
-      "minified": 52831,
-      "gzip": 16313,
+      "minified": 3141,
+      "gzip": 1233,
       "chunks": {
         "count": 16,
-        "minified": 636149,
-        "gzip": 208060,
+        "minified": 685839,
+        "gzip": 223140,
         "largestGzip": 40022
       }
     },
     "./tags": {
-      "minified": 52831,
-      "gzip": 16313,
+      "minified": 15288,
+      "gzip": 5510,
       "chunks": {
         "count": 16,
-        "minified": 648296,
-        "gzip": 212337,
+        "minified": 685839,
+        "gzip": 223140,
         "largestGzip": 40022
       }
     },
