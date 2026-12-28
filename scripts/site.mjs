@@ -12,11 +12,15 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import process from "node:process";
+
 import { build } from "esbuild";
 
 import { API_CSS, apiPage } from "./api.mjs";
+import { howToPlay } from "./how-to-play.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tsunagi";
@@ -61,6 +65,12 @@ const credits = pageCreditsHtml(
   },
   { href: NOTICE },
 );
+const footer = familyFooter({
+  id,
+  credits: "The levels are this package's own work, under the MIT licence.",
+  creditsJa: "レベルはこのパッケージで作ったものです（MITライセンス）。",
+  creditsHref: NOTICE,
+});
 const framed = (html, texts) =>
   html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
 
@@ -98,14 +108,15 @@ const pageParts = {
       { href: "api.html", say: "pageApi" },
     ],
   }),
+  how: await howToPlay(),
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
-const page = framed(
-  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
-  INDEX_TEXTS,
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (match, key) => pageParts[key] ?? match),
+  { id, api: "api.html", cards: process.env.FAMILY_CARDS },
 );
 
 rmSync("site", { recursive: true, force: true });
@@ -131,7 +142,7 @@ await build({
 });
 // The API reference, made from the source: every export of every entry point.
 writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Tsunagi", icon: ICON }));
+writeFileSync("site/api.html", apiPage({ id, name: "Tsunagi", icon: ICON, footer }));
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
@@ -166,7 +177,7 @@ const builderParts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(

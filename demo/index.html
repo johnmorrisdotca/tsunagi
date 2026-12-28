@@ -10,7 +10,10 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:play-->
+      <div class="playing">
+      <div class="pick">
       <div class="setup fam-row" data-help-en="Choose which levels: the classic ones, or the ones with portals, where a line goes into one ring and comes out of another." data-help-ja="どのレベルで遊ぶかを選びます。いつものレベルか、線が一方の輪に入ってもう一方から出てくる「ワープ」のレベルです。">
         <span class="fam-label" data-say="set"></span>
         <div class="fam-seg" role="group" data-say-label="set" id="set" data-testid="set"></div>
@@ -27,6 +30,7 @@
         <button type="button" class="fam-button" id="today" data-testid="today" data-say="today"></button>
       </div>
       <p class="open" id="open"></p>
+      </div>
       <div class="table fam-felt" id="board" data-testid="board"></div>
       <section class="settings" aria-labelledby="look-title">
         <h2 id="look-title" data-say="look"></h2>
@@ -40,24 +44,15 @@
         <div class="setup fam-row" data-help-en="Allow the Cheat button, which shows part of the answer. A level solved with it counts as helped." data-help-ja="答えの一部を見せる「ヒント」ボタンを使えるようにします。使って解くと「助けあり」になります。"><span class="fam-label" data-say="cheating"></span><div class="fam-seg" role="group" data-say-label="cheating" id="cheats" data-testid="cheats"></div></div>
         <p class="fam-fine" data-say="helpCosts"></p>
       </section>
+      </div>
       <section class="more blocks" aria-labelledby="block-title">
         <h2 id="block-title"></h2>
         <p data-say="blockText"></p>
         <div class="block" id="block" data-testid="block"></div>
       </section>
-      <!-- family:unreviewed -->
-      <section class="more" aria-labelledby="more-title">
-        <h2 id="more-title" data-say="moreTitle"></h2>
-        <p data-say="moreText"></p>
-        <ul class="uses">
-          <!-- family:uses -->
-        </ul>
-      </section>
-      <section class="more tag" aria-labelledby="tag-title">
-        <h2 id="tag-title" data-say="tagTitle"></h2>
-        <p data-say="tagText"></p>
-        <tsunagi-board id="tag" data-testid="tag" size="5" level="2" marks="numbers" fill="lines" chips></tsunagi-board>
-      </section>
+      <!--tab:how-->
+      <!-- family:how -->
+      <!--tab:use-->
       <section class="more" aria-labelledby="embed-title">
         <h2 id="embed-title" data-say="embedTitle"></h2>
         <p data-say="embedText"></p>
@@ -76,7 +71,20 @@
           </div>
         </div>
       </section>
-      <!--frame:credits-->
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle"></h2>
+        <p data-say="tagText"></p>
+        <div class="sample"><tsunagi-board id="tag" data-testid="tag" size="5" level="2" marks="numbers" fill="lines" chips></tsunagi-board></div>
+      </section>
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle"></h2>
+        <p data-say="moreText"></p>
+        <ul class="uses">
+          <!-- family:uses -->
+        </ul>
+      </section>
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

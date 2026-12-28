@@ -179,8 +179,7 @@ body {
 .more .uses {
   grid-template-columns: 1fr;
 }
-.tag tsunagi-board {
-  display: block;
+.tag .sample {
   max-width: 420px;
 }
 @media (max-width: 520px) {
@@ -214,4 +213,137 @@ body {
 }
 .embed-picker {
   margin: 0 0 12px;
+}
+
+/* "How to play": three steps, the moves, and a board for each twist. */
+.how-steps,
+.how-twists {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.how-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.how-steps svg,
+.how-twists svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.how-steps p {
+  margin: 12px 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.how-moves {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+}
+.how-moves dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.how-moves dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.how-twists {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.how-twists li {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.how-twists h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.how-twists p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .how-moves,
+  .how-twists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .how-steps,
+  .how-twists {
+    grid-template-columns: 1fr;
+  }
+  .how-steps svg {
+    max-width: 260px;
+  }
+}
+
+/* The board, with everything that changes it beside it on a wide window; on a narrow one: the level, the board, then the look. */
+.playing > * {
+  min-width: 0;
+}
+.playing .settings h2 {
+  margin-top: 18px;
+}
+@media (min-width: 1000px) {
+  .playing {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 36px;
+  }
+  .playing #board {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    align-self: start;
+    width: 100%;
+  }
+  .playing .pick,
+  .playing .settings {
+    grid-column: 2;
+  }
+  .playing .pick .setup:first-child {
+    margin-top: 0;
+  }
+  .playing .settings {
+    margin-top: 8px;
+    align-content: start;
+  }
+  .playing #sizes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    flex: 1;
+  }
+  .playing .fam-row {
+    flex-wrap: nowrap;
+  }
+  .playing .fam-label {
+    flex: none;
+    width: 5.6rem;
+    min-width: 0;
+  }
+  .playing .fam-row[data-help-en] {
+    flex-wrap: wrap;
+  }
+  .playing .fam-row > .fam-seg {
+    max-width: calc(100% - 5.6rem - 12px);
+  }
+}
+@media (max-width: 999px) {
+  #sizes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+  }
+  #sizes button {
+    padding: 0;
+  }
 }
