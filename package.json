@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/tsunagi",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Tsunagi 繋ぎ — Connect-the-pairs line puzzle: seeded layouts, 2,368 hand-checked levels with unique answers, solver, walls, bridges, portals, hexagons and an SVG board. TypeScript, zero dependencies.",
   "keywords": [
     "arukone",
@@ -227,7 +227,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^2.0.0",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.0",
     "@playwright/test": "1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.19.2",

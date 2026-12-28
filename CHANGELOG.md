@@ -7,10 +7,13 @@ board and its answer, so a solve kept by any version is still the same solve.
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-28
+
 ### Changed
 
 - The demo and the builder say at the top what the page is, with a way home, and credit the work above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
 - The tests bound level proofs and board making by the amount of search, not by seconds, so a slow machine does not change a result. The package and its levels are unchanged. / テストは、問題の証明と盤の作成を、秒数ではなく調べる量で制限するようになりました。遅いパソコンでも結果は変わりません。パッケージの動きと問題のデータも変わりません。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.11.0] - 2026-12-22
 
@@ -356,7 +359,8 @@ its own package.
 - A difficulty measure, and 1,792 levels from 4×4 to 12×12, each its own
   import, every one proved on every build to have exactly one answer.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.11.1...HEAD
+[1.11.1]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.11.0...v1.11.1
 [1.10.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/johnmorrisdotca/tsunagi/compare/v1.7.1...v1.8.0

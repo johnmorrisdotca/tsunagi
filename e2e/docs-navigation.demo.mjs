@@ -37,6 +37,7 @@ test("API anchors lead through a reference and back to the native table", async 
   await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  if (page.viewportSize().width < 700) await page.locator("kazoku-menu.fam-menu .opener").click();
   await page.getByRole("link", { name: "デモ", exact: true }).click();
   await expect(page.locator('[data-testid="board"] svg')).toBeVisible();
   expect(errors).toEqual([]);
