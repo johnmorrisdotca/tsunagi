@@ -7,7 +7,9 @@ for (const path of ["/", "/builder.html"]) {
     page.on("pageerror", (error) => errors.push(error.message));
     await serve(page);
     await page.goto(`${path}?lang=ja&seed=42`);
-    const docs = page.locator('[data-say="pageDocs"]');
+    // On a phone the links are in the Menu, and the header's own are hidden.
+    const phone = page.viewportSize().width < 700;
+    const docs = page.locator(`${phone ? ".fam-menu-pages" : "header > nav >"} [data-say="pageDocs"]`);
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
     await page.locator("kazoku-language-picker .opener").click();
@@ -15,6 +17,7 @@ for (const path of ["/", "/builder.html"]) {
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await page.locator("kazoku-language-picker .opener").click();
     await page.locator('kazoku-language-picker [data-v="ja"]').click();
+    if (phone) await page.locator("kazoku-menu.fam-menu .opener").click();
     await docs.click();
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
