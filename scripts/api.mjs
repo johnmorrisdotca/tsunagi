@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import ts from "typescript";
 
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -125,7 +125,7 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 `;
 
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, api = apiBody() }) {
+export function apiPage({ id, name, icon, footer, api = apiBody() }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -139,7 +139,7 @@ export function apiPage({ id, name, icon, api = apiBody() }) {
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
       ${api.html}
       ${familyUnreviewed({ id })}
-      ${familyFooter({ id })}
+      ${footer}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>

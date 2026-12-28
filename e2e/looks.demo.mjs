@@ -179,6 +179,7 @@ test("the next level opens when a block is solved, and a level chosen from the b
 
 test("the tag on the page plays the same board in numbers and lines, with the level's chips", async ({ page }) => {
   await open(page, "?size=5&level=1");
+  await page.getByRole("tab", { name: "Use it" }).click();
   const tag = page.locator(at("tag"));
   await expect(tag.locator(".tsu-num").first()).toBeVisible();
   await expect(tag.locator("svg.tsunagi")).toHaveAttribute("data-fill", "lines");
