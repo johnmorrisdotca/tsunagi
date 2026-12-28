@@ -2,7 +2,7 @@
 // shared header and footer, with the family's stylesheet, Tsunagi's own, the page's script and the
 // compiled library beside it.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-
+import process from "node:process";
 import { buildFamilyParts, familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
@@ -15,13 +15,12 @@ import {
   withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import process from "node:process";
 
 import { build } from "esbuild";
 
 import { API_CSS, apiPage } from "./api.mjs";
-import { howToPlay } from "./how-to-play.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
+import { howToPlay } from "./how-to-play.mjs";
 
 const id = "tsunagi";
 const ALT =
@@ -70,6 +69,7 @@ const footer = familyFooter({
   credits: "The levels are this package's own work, under the MIT licence.",
   creditsJa: "レベルはこのパッケージで作ったものです（MITライセンス）。",
   creditsHref: NOTICE,
+  cards: process.env.FAMILY_CARDS,
 });
 const framed = (html, texts) =>
   html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
@@ -115,7 +115,10 @@ const pageParts = {
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
 const page = withFamilyTabs(
-  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (match, key) => pageParts[key] ?? match),
+  readFileSync("demo/index.html", "utf8").replace(
+    /<!-- ?family:([A-Za-z]+) ?-->/g,
+    (match, key) => pageParts[key] ?? match,
+  ),
   { id, api: "api.html", cards: process.env.FAMILY_CARDS },
 );
 

@@ -285,7 +285,7 @@ body {
   }
 }
 
-/* The board, with everything that changes it beside it on a wide window; on a narrow one: the level, the board, then the look. */
+/* The board, with everything that changes it beside it on a wide window; on a narrow one: the board, the level, then the look. */
 .playing > * {
   min-width: 0;
 }
@@ -338,6 +338,14 @@ body {
   }
 }
 @media (max-width: 999px) {
+  .playing {
+    display: flex;
+    flex-direction: column;
+  }
+  .playing #board {
+    order: -1;
+    margin: 0;
+  }
   #sizes {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
